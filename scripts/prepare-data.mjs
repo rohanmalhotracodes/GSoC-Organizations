@@ -825,6 +825,19 @@ const manualRepositories = {
     organizationProfile: 'https://gitlab.dune-project.org/core',
     source: 'manual',
   },
+  "AOSSIE - The Australian National University's Open-Source Software Innovation and Education": {
+    repositories: [
+      {
+        label: 'Official repositories',
+        url: 'https://github.com/AOSSIE-Org',
+        host: 'GitHub',
+        verified: true,
+        lastChecked: '2026-12-02',
+      },
+    ],
+    organizationProfile: 'https://github.com/AOSSIE-Org',
+    source: 'manual',
+  },
 };
 
 class UnionFind {
