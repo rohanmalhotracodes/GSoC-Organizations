@@ -1,5 +1,5 @@
-// The official importer produces a review candidate; publication is separate.
-export const DIRECTORY_AVAILABLE = false;
+// Published records are collected directly from Google; uncertain names stay separate.
+export const DIRECTORY_AVAILABLE = true;
 
 export function isDirectoryPath(pathname) {
   return (

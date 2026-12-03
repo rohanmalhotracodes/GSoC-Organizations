@@ -2,8 +2,9 @@
 
 The importer reads Google's public archive responses directly. It does not read
 the withdrawn annual files, the reference repository, its API, its alias tables,
-or historical Git blobs. The current website remains unavailable; this is a
-candidate collection and audit tool, not an automatic publication command.
+or historical Git blobs. Importing and publishing are separate steps. The
+website now uses the independently collected archive; uncertain names remain
+separate and source gaps are disclosed.
 
 ## Sources and method
 
@@ -86,7 +87,8 @@ Organization names are grouped only when equal after Unicode NFC, whitespace,
 and case normalization. Different names are kept separate even when they share
 a website. Shared websites are review candidates, not proof of a rename.
 The resulting group count is not a verified count of unique organizations.
-First-time organization claims must wait for that identity review.
+The “Names first seen” filter describes exact names within 2016-onward
+coverage; it does not assert first-ever participation.
 
 Technology and topic labels receive whitespace/case deduplication only. There
 are no inherited synonym/expansion tables, inferred technologies, or guesses
@@ -109,7 +111,43 @@ not establish why records are absent or manufacture projects to match totals.
 Older project responses also omit fields such as status and project-level tags.
 Those absences are recorded, not filled with guesses.
 
-Publication still requires review of identity candidates and source gaps,
-fresh image caching, a runtime dataset builder, and browser checks against
-the reviewed records. `src/data/organizations.json` and
-`api/repository-links.json` remain empty throughout this evaluation.
+## Publication and refresh
+
+The current source archive is tracked as `data/official/archive.ndjson` with
+`publication.json` recording its hash, counts, and source response receipts.
+Builds verify this archive without needing the ignored local response cache.
+The original annual metadata is retained inside each source record.
+
+To refresh (at least once when a new annual archive becomes available):
+
+```sh
+npm run import:official -- --refresh
+npm run verify:official -- --live
+npm run publish:official
+npm run cache:logos
+npm run validate
+npm test
+npm run build
+npm run test:e2e
+```
+
+`publish:official` verifies all cached source records before replacing the
+tracked archive and regenerating `docs/data-discrepancies.md`. Review the diff
+and report before committing. This command does not deploy the website.
+The weekly production workflow deploys committed data; it does not fetch new
+archive data on every build. No automatic annual refresh has been configured.
+
+`prepare:data` derives ignored `src/data/organizations.json` and
+`api/repository-links.json` from the tracked archive, fresh logo manifest, and
+curated inputs. Contributors edit `data/curated-repositories.json` for repository
+links and `data/project-corrections.json` for verified missing code links.
+A correction requires a source evidence URL and review date. It survives imports.
+
+Fresh logos are fetched only from Google’s media origin. The manifest records
+source URLs, retrieval times, and byte hashes; filenames include hashes so old
+CDN images cannot be substituted. Missing images display initials instead.
+
+Read [the manual review checklist](./data-discrepancies.md): annual headline
+count differences, three missing code URLs, and 91 groups sharing websites.
+Shared websites are not automatically merged. The older third-party snapshots,
+rename maps, semantic tag normalization rules, and cached logos are not used.

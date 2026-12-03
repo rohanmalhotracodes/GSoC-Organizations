@@ -8,3 +8,6 @@ test-results/
 .cache/
 # Independently fetched candidate data is reviewed locally before publication.
 data/official/candidate.ndjson
+
+/src/data/organizations.json
+/api/repository-links.json

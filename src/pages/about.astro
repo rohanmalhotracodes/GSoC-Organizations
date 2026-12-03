@@ -3,17 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Data withdrawal | GSoC Organizations"
-  description="What was reused in earlier versions of GSoC Organizations and why the directory is currently unavailable."
+  title="About the data | GSoC Organizations"
+  description="Sources, limitations, and historical acknowledgment for the independently collected Google Summer of Code directory."
   pageType="AboutPage"
 >
   <main class="prose-page">
     <div class="page-intro">
       <a href="/">GSoC Organizations</a>
-      <h1>Data withdrawal and acknowledgment</h1>
+      <h1>Data sources and acknowledgment</h1>
       <p>
-        The organization directory is temporarily unavailable. This version does
-        not publish the previous organization or project dataset.
+        The directory now uses records collected directly from Google’s public
+        GSoC archive. The previous imported dataset remains withdrawn.
       </p>
     </div>
     <div class="prose-grid">
@@ -45,9 +45,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <p>
           We retain independently curated repository destinations separately so
-          contributors’ verified link research is not lost. These records are
-          not a replacement archive and are not displayed as an organization
-          directory.
+          contributors’ verified link research is not lost. These independently
+          curated links are attached to matching exact-name records in the
+          replacement directory.
         </p>
       </article>
       <article class="detail-card prose-card">
@@ -60,13 +60,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
       </article>
       <article class="detail-card prose-card">
-        <h2>Future data sourcing</h2>
+        <h2>Current data sourcing and limitations</h2>
         <p>
-          A replacement dataset will be collected independently from <a
+          The replacement dataset is collected independently from <a
             href="https://summerofcode.withgoogle.com/"
             >Google’s official GSoC website</a
-          > and other documented primary sources. It will record source URLs and retrieval
-          dates before the directory is enabled again.
+          >. Each participation and project has a source URL, retrieval
+          timestamp, and response checksum in the published archive. Different
+          historical names remain separate pending identity review; the total
+          counts name groups, not verified unique communities. Google’s public
+          project lists and separate headline totals sometimes differ. We
+          publish the listed records without inventing missing projects.
+        </p>
+        <p>
+          <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
+            >Manual review checklist and count discrepancies</a
+          > · <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
+            >Importer methodology and source endpoints</a
+          >
         </p>
         <p>
           Historical commits are preserved. Removing material from the current

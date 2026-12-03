@@ -1,5 +1,45 @@
 ---
-import DirectoryUnavailable from '../components/DirectoryUnavailable.astro';
+import HubIndexPage from '../components/HubIndexPage.astro';
+import data from '../data/organizations.json';
+import { buildYearHubs } from '../lib/hubs';
+import type { Organization } from '../types';
+const hubs = buildYearHubs(data as Organization[]);
 ---
 
-<DirectoryUnavailable />
+<HubIndexPage
+  title="GSoC Program Years | GSoC Organizations"
+  description="Explore Google Summer of Code organizations and public project records by program year."
+  eyebrow="Browse the archive"
+  heading="GSoC program years"
+  intro={`Browse ${hubs.length} program years collected directly from Google’s public archive, from ${hubs.at(-1)?.year} through ${hubs[0]?.year}.`}
+  hubs={hubs.map((hub) => ({
+    label: String(hub.year),
+    href: `/year/${hub.year}/`,
+    count: hub.organizationCount,
+    detail: `${hub.projectCount.toLocaleString()} public project records`,
+  }))}
+  hubLabel="Years"
+  faqs={[
+    {
+      question: 'Where do the records come from?',
+      answer:
+        'The directory independently retrieves the public organization and project lists used by Google’s GSoC archive.',
+    },
+    {
+      question: 'Why can counts differ from Google’s headline totals?',
+      answer:
+        'Google’s separate program summary and public project lists sometimes disagree. We display only the public records and document the differences.',
+    },
+    {
+      question: 'Can I compare an organization across years?',
+      answer:
+        'Open its profile for participation years and the project records attached to that exact historical name. Different names remain separate pending review.',
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Technologies', href: '/technologies/' },
+    { label: 'Topics', href: '/topics/' },
+    { label: 'Categories', href: '/categories/' },
+    { label: 'About the data', href: '/about/' },
+  ]}
+/>

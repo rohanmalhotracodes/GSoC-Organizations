@@ -1,13 +1,20 @@
 # GSoC Organizations
 
-> The organization directory is temporarily unavailable.
+An independent directory built from Google Summer of Code public archive records.
+Coverage: 2016–2026. Organization names are grouped only by Unicode, whitespace,
+and case equality. Historical names remain separate pending identity review;
+the group total is not a verified count of unique communities. Project and
+participation counts reflect Google’s public lists, which may differ from its
+separate headline totals. Contributor names and project links are preserved.
 
-The previously imported archive dataset and curation tables have been withdrawn.
-This version does not publish organization profiles or historical project data.
-Do not describe this version as an available directory with a verified
-organization count.
+- [Directory](https://gsocorganizations.xyz/)
+- [Sources, limitations, and historical acknowledgment](https://gsocorganizations.xyz/about/)
+- [Program years](https://gsocorganizations.xyz/years/)
+- [Technologies](https://gsocorganizations.xyz/technologies/)
+- [Topics](https://gsocorganizations.xyz/topics/)
+- [Categories](https://gsocorganizations.xyz/categories/)
+- [Sitemap](https://gsocorganizations.xyz/sitemap.xml)
+- [Manual data review checklist](https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md)
+- [Primary source](https://summerofcode.withgoogle.com/archive)
 
-Data withdrawal and acknowledgment: https://gsocorganizations.xyz/about/
-Source repository: https://github.com/rohanmalhotracodes/GSoC-Organizations
-Historical source acknowledgment: https://github.com/nishantwrp/gsoc-organizations
-Official Google Summer of Code: https://summerofcode.withgoogle.com/
+This is an independent community project, not an official Google website.
