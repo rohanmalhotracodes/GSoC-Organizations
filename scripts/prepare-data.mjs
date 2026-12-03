@@ -1,22 +1,46 @@
 import fs from 'node:fs';
-import { DIRECTORY_AVAILABLE } from '../src/lib/site-status.js';
+import { hash, buildRuntime } from './lib/runtime-data.mjs';
 
-if (DIRECTORY_AVAILABLE) {
-  throw new Error(
-    'Review and integrate the official-source candidate before enabling the directory. The importer alone does not publish it.',
-  );
-}
-
-const rawFiles = fs.existsSync('data/raw')
-  ? fs.readdirSync('data/raw').filter((file) => file.endsWith('.json'))
-  : [];
-if (rawFiles.length) {
-  throw new Error('The withdrawn snapshots must not be used as a data source.');
-}
-
-fs.writeFileSync('src/data/organizations.json', '[]\n');
-fs.writeFileSync('api/repository-links.json', '{}\n');
-fs.writeFileSync('data/logo-assets.json', '{}\n');
+const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+if (
+  fs.existsSync('data/raw') &&
+  fs.readdirSync('data/raw').some((file) => file.endsWith('.json'))
+)
+  throw new Error('Withdrawn snapshots cannot be used.');
+const publication = read('data/official/publication.json');
+if (publication.schemaVersion !== 1 || publication.file !== 'archive.ndjson')
+  throw new Error('Unsupported publication manifest.');
+const archive = fs.readFileSync('data/official/archive.ndjson');
+if (
+  hash(archive) !== publication.sha256 ||
+  archive.length !== publication.bytes
+)
+  throw new Error('Published source archive checksum mismatch.');
+const groups = archive.toString().trim().split('\n').map(JSON.parse);
+if (groups.length !== publication.organizationNameGroups)
+  throw new Error('Published organization count mismatch.');
+const curated = read('data/curated-repositories.json');
+const organizations = buildRuntime(
+  groups,
+  curated,
+  read('data/logo-assets.json'),
+  read('data/project-corrections.json'),
+);
+if (
+  organizations.reduce((sum, org) => sum + org.totalProjects, 0) !==
+  publication.projectRecords
+)
+  throw new Error('Published project count mismatch.');
+fs.mkdirSync('src/data', { recursive: true });
+fs.mkdirSync('api', { recursive: true });
+fs.writeFileSync(
+  'src/data/organizations.json',
+  JSON.stringify(organizations) + '\n',
+);
+fs.writeFileSync(
+  'api/repository-links.json',
+  JSON.stringify(curated, null, 2) + '\n',
+);
 console.log(
-  'Directory withdrawn: no organization archive or generated repository directory is published.',
+  `Prepared ${organizations.length} organization name groups and ${publication.projectRecords} official project records.`,
 );

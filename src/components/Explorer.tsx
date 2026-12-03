@@ -94,7 +94,11 @@ export default function Explorer({
         .map(([value, count]) => ({ value, count }))
         .sort((a, b) => b.value - a.value),
       categories: counts(
-        organizations.map((organization) => [organization.category]),
+        organizations.map((organization) =>
+          organization.categories?.length
+            ? organization.categories
+            : [organization.category],
+        ),
       ),
       technologies: counts(
         organizations.map((organization) => organization.technologies),
@@ -257,7 +261,9 @@ export default function Explorer({
           <div className="results-toolbar">
             <div>
               <strong>{results.length.toLocaleString()}</strong>{' '}
-              {results.length === 1 ? 'organization' : 'organizations'}
+              {results.length === 1
+                ? 'organization name record'
+                : 'organization name records'}
             </div>
             <div className="toolbar-actions">
               <a
@@ -311,11 +317,12 @@ export default function Explorer({
               aria-label="About the GSoC organization directory"
             >
               <p>
-                Browse all <strong>{organizations.length}</strong> Google Summer
-                of Code (GSoC) organizations from {options.years.at(-1)?.value}–
-                {options.latestYear}. Compare participation history, completed
-                projects, technologies, and topics across every archived program
-                year.
+                Browse <strong>{organizations.length}</strong> Google Summer of
+                Code (GSoC) organization name records from{' '}
+                {options.years.at(-1)?.value}–{options.latestYear}, collected
+                directly from Google’s archive. Historical names remain separate
+                pending identity review.{' '}
+                <a href="/about/">Sources and data limitations</a>.
               </p>
               <nav aria-label="Browse the directory by subject">
                 <a href="/years/">Years</a>

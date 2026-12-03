@@ -1,12 +1,44 @@
 import type { APIRoute } from 'astro';
-
+import data from '../data/organizations.json';
+import {
+  buildYearHubs,
+  buildTaxonomyHubs,
+  buildFirstTimeHub,
+} from '../lib/hubs';
+import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
+import type { Organization } from '../types';
 export const prerender = true;
-
-// Withdrawn directory URLs are not advertised while their dataset is absent.
 export const GET: APIRoute = ({ site }) => {
-  const url = new URL('/about/', site ?? 'https://gsocorganizations.xyz').href;
+  const organizations = data as Organization[];
+  const paths = [
+    '/',
+    '/about/',
+    '/years/',
+    '/technologies/',
+    '/topics/',
+    '/categories/',
+    ...organizations.map((org) => `/org/${org.slug}/`),
+    ...buildYearHubs(organizations).map((hub) => `/year/${hub.year}/`),
+    ...(['technology', 'topic', 'category'] as const).flatMap((kind) =>
+      buildTaxonomyHubs(organizations, kind).map(
+        (hub) => `/${kind}/${hub.slug}/`,
+      ),
+    ),
+    `/new-in-${buildFirstTimeHub(organizations).year}/`,
+    ...Array.from(
+      {
+        length: Math.max(
+          0,
+          Math.ceil(organizations.length / ORGANIZATIONS_PER_BATCH) - 1,
+        ),
+      },
+      (_, index) => `/organizations/page/${index + 2}/`,
+    ),
+  ];
+  const escape = (value: string) =>
+    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}</loc></url></urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set(paths)].map((path) => `<url><loc>${escape(new URL(path, site ?? 'https://gsocorganizations.xyz').href)}</loc></url>`).join('')}</urlset>\n`,
     { headers: { 'Content-Type': 'application/xml; charset=utf-8' } },
   );
 };

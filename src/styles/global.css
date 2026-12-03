@@ -1134,9 +1134,9 @@ html.page-navigating .site-loading {
   font-size: 11px;
   letter-spacing: 0.01em;
   line-height: 1.1;
-  text-overflow: ellipsis;
   text-transform: none;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .org-card h2 {

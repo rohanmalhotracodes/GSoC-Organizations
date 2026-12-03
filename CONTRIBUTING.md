@@ -3,7 +3,8 @@
 Thank you for helping improve GSoC Organizations. Contributions from first-time
 and experienced open-source contributors are welcome.
 
-The organization directory is currently withdrawn. See
+The directory uses an independently collected Google archive. See
+[the importer guide](./docs/official-data-import.md) and
 [the withdrawal record](./docs/data-withdrawal.md). Do not restore the old
 snapshots, rename mappings, or normalization tables from repository history.
 Verified repository-link research can be retained in the curated file described
@@ -93,8 +94,11 @@ complete verification rules.
 
 Add the organization's exact name and verified destination to
 [`data/curated-repositories.json`](./data/curated-repositories.json). During the
-withdrawal, `api/repository-links.json` and `src/data/organizations.json` remain
-empty. Do not restore archive content or edit those generated placeholders.
+build, `api/repository-links.json` and `src/data/organizations.json` are generated
+from the published source and curated records. Do not edit generated files.
+Older issue descriptions may still name the retired compiler or generated API
+file; the file to edit is now `data/curated-repositories.json`. Issue numbers and
+claim assignments remain unchanged.
 
 ```json
 "Organization Name": {
@@ -121,6 +125,12 @@ Validate the curated record after editing it:
 ```sh
 npm run validate
 ```
+
+For a missing project code-submission link, add a record to
+`data/project-corrections.json`, keyed by `year/projectId`, containing `codeUrl`,
+`evidenceUrl`, and `lastChecked` (YYYY-MM-DD). See
+[the manual review checklist](./docs/data-discrepancies.md). Source archive files
+are importer output; keep corrections separate so refreshes preserve them.
 
 ### 4. Validate the change
 

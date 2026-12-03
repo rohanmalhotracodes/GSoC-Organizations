@@ -4,9 +4,16 @@
 
 # GSoC Organizations
 
-**The organization directory is temporarily unavailable.** Imported archive
-data and curation rules have been withdrawn. No replacement dataset is
-published in this version.
+[Browse the website](https://gsocorganizations.xyz/) — Google Summer of Code
+organization records, participation years, technologies, and project histories.
+The replacement archive is collected directly from Google’s public GSoC archive,
+with source URLs, timestamps, and SHA-256 receipts. It does not restore the
+withdrawn third-party dataset or mappings.
+
+The current import contains **645 organization name groups**, **2,135 annual
+participations**, and **12,047 public project records** from 2016–2026. Different
+historical names remain separate; 645 is not a verified count of unique communities.
+See [the discrepancy checklist](./docs/data-discrepancies.md) for manual review.
 
 ## Acknowledgment and withdrawal
 
@@ -28,12 +35,11 @@ Git history has not been rewritten.
 
 The remaining Astro/React application components, project branding, and
 contributor automation remain. Manually curated repository destinations are
-preserved in `data/curated-repositories.json`. They do not constitute a
-replacement organization dataset.
+preserved in `data/curated-repositories.json`. They overlay the independently collected archive by exact organization name.
 
 The new independent importer retrieves records directly from Google's public
-archive endpoints. It produces a local candidate and a coverage report, without
-changing the runtime dataset or enabling the directory. See
+archive endpoints. It produces a candidate and a coverage report. A separate
+publication command audits the candidate and saves the approved source archive. See
 [the importer guide](./docs/official-data-import.md) and
 [the latest quality report](./data/official/quality-report.md).
 
@@ -42,8 +48,10 @@ npm run import:official
 npm run verify:official
 ```
 
-The directory remains disabled pending review of source gaps, organization
-identity/rename candidates, fresh image caching, and runtime integration.
+Production builds use the tracked source archive and freshly cached Google
+logos. They do not depend on a live API, the ignored candidate, or the local
+response cache. Repository links and project corrections remain separately
+editable by contributors.
 
 ## Run locally
 
@@ -54,8 +62,8 @@ npm ci
 npm run dev
 ```
 
-The local site displays the withdrawal notice. Cloudflare middleware supplies
-the production HTTP 503 response for directory routes.
+The local site builds runtime JSON from the published source and curated inputs.
+Saved organizations stay in the visitor’s browser. Profiles open in a new tab.
 
 ```sh
 npm run format:check
@@ -65,8 +73,9 @@ npm run build
 npm run test:e2e
 ```
 
-Dataset-dependent directory browser tests are suspended while no archive is
-published; withdrawal-page and middleware tests cover the current behavior.
+Tests cover primary-source integrity, the runtime builder, directory search,
+filters, saved organizations, profiles, pagination, mobile layout, and discovery
+files.
 
 ## Contributing and deployment
 

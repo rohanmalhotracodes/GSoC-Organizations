@@ -1,6 +1,6 @@
 # Independent official archive import
 
-Report generated: 2026-12-03T17:32:36.296Z
+Report generated: 2026-12-03T18:41:25.800Z
 
 Status: **review-required**. Candidate only; the runtime directory stays disabled.
 Source retrieval times are recorded separately in import-manifest.json.

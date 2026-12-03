@@ -2,132 +2,73 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { DIRECTORY_AVAILABLE } from '../../src/lib/site-status.js';
 import { onRequest } from '../../functions/_middleware.js';
+import { hash } from '../../scripts/lib/runtime-data.mjs';
 
-describe('withdrawn archive', () => {
-  it('contains no annual snapshots, generated organizations, or cached directory assets', () => {
-    expect(DIRECTORY_AVAILABLE).toBe(false);
-    expect(
-      JSON.parse(readFileSync('src/data/organizations.json', 'utf8')),
-    ).toEqual([]);
-    expect(
-      JSON.parse(readFileSync('api/repository-links.json', 'utf8')),
-    ).toEqual({});
-    expect(JSON.parse(readFileSync('data/logo-assets.json', 'utf8'))).toEqual(
-      {},
+describe('independent archive publication', () => {
+  it('uses the checksummed published primary-source archive without withdrawn inputs', () => {
+    expect(DIRECTORY_AVAILABLE).toBe(true);
+    const publication = JSON.parse(
+      readFileSync('data/official/publication.json', 'utf8'),
     );
+    const archive = readFileSync('data/official/archive.ndjson');
+    expect(hash(archive)).toBe(publication.sha256);
+    const groups = archive.toString().trim().split('\n').map(JSON.parse);
+    expect(groups).toHaveLength(publication.organizationNameGroups);
+    expect(groups.reduce((sum, g) => sum + g.totalProjects, 0)).toBe(
+      publication.projectRecords,
+    );
+    for (const g of groups)
+      for (const p of g.participations) {
+        expect(p.provenance.url).toMatch(
+          /^https:\/\/summerofcode\.withgoogle\.com\/api\/archive\/programs\/\d{4}\/organizations\/$/,
+        );
+        for (const project of p.projects)
+          expect(project.provenance.url).toMatch(
+            /^https:\/\/summerofcode\.withgoogle\.com\/api\/archive\/programs\/\d{4}\/projects\/$/,
+          );
+      }
     expect(
       readdirSync('data/raw').filter((file) => file.endsWith('.json')),
     ).toEqual([]);
-    expect(existsSync('public/organization-logos')).toBe(false);
     expect(existsSync('scripts/tag-normalization.mjs')).toBe(false);
     expect(existsSync('scripts/refresh-project-code-urls.mjs')).toBe(false);
-    expect(existsSync('docs/images')).toBe(false);
   });
-
   it.each([
     '/',
-    '/?q=python',
     '/org/example/',
-    '/organizations/page/2/',
     '/year/2026/',
-    '/technology/python/',
-    '/topic/web/',
-    '/category/data/',
-    '/years/',
-    '/technologies/',
-    '/topics/',
-    '/categories/',
-    '/shortlist/',
-    '/new-in-2026/',
-    '/organization-logos/example.png',
-  ])('returns a temporary uncached response for %s', async (path) => {
+    '/about/',
+    '/organization-logos/new.png',
+  ])('passes %s to current deployment assets', async (path) => {
+    const original = new Response('current deployment', { status: 200 });
+    const next = vi.fn(async () => original);
     const response = await onRequest({
       request: new Request('https://gsocorganizations.xyz' + path),
-      next: vi.fn(
-        async () =>
-          new Response('<h1>Directory temporarily unavailable</h1>', {
-            headers: {
-              'Content-Type': 'text/html',
-              'Cache-Control': 'public,max-age=300',
-            },
-          }),
-      ),
+      next,
     });
-    expect(response.status).toBe(503);
-    expect(response.headers.get('Retry-After')).toBe('3600');
-    expect(response.headers.get('Cache-Control')).toBe('no-store');
-    expect(await response.text()).toContain(
-      'Directory temporarily unavailable',
-    );
+    expect(response).toBe(original);
+    expect(next).toHaveBeenCalledOnce();
   });
-
-  it('replaces the old-route 404 body with an unavailable notice', async () => {
+  it('preserves real 404 responses for absent profiles and withdrawn image URLs', async () => {
     const response = await onRequest({
       request: new Request('https://gsocorganizations.xyz/org/removed/'),
-      next: async () =>
-        new Response('Not found', {
-          status: 404,
-          headers: {
-            'Content-Length': '9',
-            'Content-Encoding': 'gzip',
-            ETag: 'stale',
-            'Last-Modified': 'Tue, 01 Dec 2026 00:00:00 GMT',
-          },
-        }),
+      next: async () => new Response('Not found', { status: 404 }),
     });
-    expect(response.status).toBe(503);
-    expect(response.headers.get('Content-Length')).toBeNull();
-    expect(response.headers.get('Content-Encoding')).toBeNull();
-    expect(response.headers.get('ETag')).toBeNull();
-    expect(response.headers.get('Last-Modified')).toBeNull();
-    expect(await response.text()).toContain('/about/');
+    expect(response.status).toBe(404);
   });
-
-  it.each(['/', '/org/numfocus/', '/organization-logos/numfocus.png'])(
-    'does not fetch or forward previously cached content for %s',
-    async (path) => {
-      const next = vi.fn(
-        async () =>
-          new Response('<h1>WITHDRAWN-ORGANIZATION-DATA</h1>', { status: 200 }),
-      );
+  it.each(['www.gsocorganizations.xyz', 'gsoc-organizations-ael.pages.dev'])(
+    'redirects %s to the canonical domain',
+    async (host) => {
+      const next = vi.fn();
       const response = await onRequest({
-        request: new Request('https://gsocorganizations.xyz' + path),
+        request: new Request(`https://${host}/org/example/?q=x`),
         next,
       });
-      const body = await response.text();
-      expect(response.status).toBe(503);
-      expect(body).toContain('Directory temporarily unavailable');
-      expect(body).not.toContain('WITHDRAWN-ORGANIZATION-DATA');
+      expect(response.status).toBe(301);
+      expect(response.headers.get('Location')).toBe(
+        'https://gsocorganizations.xyz/org/example/?q=x',
+      );
       expect(next).not.toHaveBeenCalled();
     },
   );
-
-  it.each([
-    '/about/',
-    '/privacy/',
-    '/sitemap.xml',
-    '/robots.txt',
-    '/brand/gsoc-organizations-logo.svg',
-    '/_astro/example.css',
-  ])('keeps %s available', async (path) => {
-    const original = new Response('available', { status: 200 });
-    const response = await onRequest({
-      request: new Request('https://gsocorganizations.xyz' + path),
-      next: async () => original,
-    });
-    expect(response).toBe(original);
-  });
-
-  it('preserves canonical host redirects', async () => {
-    const next = vi.fn();
-    const response = await onRequest({
-      request: new Request('https://www.gsocorganizations.xyz/org/example/'),
-      next,
-    });
-    expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe(
-      'https://gsocorganizations.xyz/org/example/',
-    );
-    expect(next).not.toHaveBeenCalled();
-  });
 });
