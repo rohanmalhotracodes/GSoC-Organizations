@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { DIRECTORY_AVAILABLE } from '../../src/lib/site-status.js';
+
+test.skip(
+  !DIRECTORY_AVAILABLE,
+  'The archive directory is withdrawn pending independent data.',
+);
 
 const organizations = JSON.parse(
   readFileSync(

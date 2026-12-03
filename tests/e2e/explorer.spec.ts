@@ -1,4 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { DIRECTORY_AVAILABLE } from '../../src/lib/site-status.js';
+
+test.skip(
+  !DIRECTORY_AVAILABLE,
+  'The archive directory is withdrawn pending independent data.',
+);
 
 test('publishes canonical SEO and AI discovery metadata', async ({
   page,
