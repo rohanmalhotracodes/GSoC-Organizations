@@ -5,6 +5,7 @@ import { buildFirstTimeHub } from '../lib/hubs';
 import type { Organization } from '../types';
 
 export function getStaticPaths() {
+  if (!organizationsData.length) return [];
   const firstTimeHub = buildFirstTimeHub(organizationsData as Organization[]);
   return [
     {

@@ -3,6 +3,12 @@
 Thank you for helping improve GSoC Organizations. Contributions from first-time
 and experienced open-source contributors are welcome.
 
+The organization directory is currently withdrawn. See
+[the withdrawal record](./docs/data-withdrawal.md). Do not restore the old
+snapshots, rename mappings, or normalization tables from repository history.
+Verified repository-link research can be retained in the curated file described
+below; it will not appear in a live directory until independent data is ready.
+
 ## Start here
 
 1. Read this guide before opening a pull request.
@@ -85,11 +91,10 @@ complete verification rules.
 
 ### 3. Add the verified source record
 
-Add the organization's exact name and verified destination to the
-`manualRepositories` object in
-[`scripts/prepare-data.mjs`](./scripts/prepare-data.mjs). Do not edit
-`api/repository-links.json` or `src/data/organizations.json` by itself; both
-are generated and will be overwritten by the next build.
+Add the organization's exact name and verified destination to
+[`data/curated-repositories.json`](./data/curated-repositories.json). During the
+withdrawal, `api/repository-links.json` and `src/data/organizations.json` remain
+empty. Do not restore archive content or edit those generated placeholders.
 
 ```json
 "Organization Name": {
@@ -111,10 +116,10 @@ Supported host values are `GitHub`, `GitLab`, `Codeberg`, `SourceHut`, and
 `Self-hosted Git`. Use the actual UTC review date for `lastChecked`. Umbrella
 organizations may require multiple repository entries.
 
-Regenerate the derived files after editing the source record:
+Validate the curated record after editing it:
 
 ```sh
-npm run prepare:data
+npm run validate
 ```
 
 ### 4. Validate the change

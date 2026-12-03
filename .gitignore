@@ -5,3 +5,6 @@ playwright-report/
 test-results/
 .DS_Store
 *.log
+.cache/
+# Independently fetched candidate data is reviewed locally before publication.
+data/official/candidate.ndjson
