@@ -240,6 +240,12 @@ the agreement link and signing instructions. The signature applies to future
 contributions under that GitHub account until the agreement is materially
 changed.
 
+The statement must appear as your entire comment. Leading or trailing spaces
+and a final newline are fine; quotes, code blocks, and additional text are not
+acceptance. If the CLA status remains missing after you sign, ask a maintainer
+to recheck it through **Actions → CLA → Run workflow**. You do not need to sign
+again if your CLA v1.0 acceptance is already recorded.
+
 ## Contributor milestones
 
 The project posts a thank-you message after a contributor's first merged pull
