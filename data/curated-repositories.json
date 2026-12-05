@@ -670,5 +670,18 @@
     ],
     "organizationProfile": "https://gitlab.dune-project.org/core",
     "source": "manual"
+  },
+  "Chapel": {
+    "repositories": [
+      {
+        "label": "Chapel source repository",
+        "url": "https://github.com/chapel-lang/chapel",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-04"
+      }
+    ],
+    "organizationProfile": "https://github.com/chapel-lang",
+    "source": "manual"
   }
 }
