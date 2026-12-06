@@ -483,6 +483,8 @@ const jsonLd = {
         const showCount = (count) => {
           const formattedCount = new Intl.NumberFormat().format(count);
           countElements.forEach((element) => {
+            // React owns island content; update it through the event below.
+            if (element.closest('astro-island')) return;
             element.textContent = formattedCount;
           });
           statusElements.forEach((element) => {

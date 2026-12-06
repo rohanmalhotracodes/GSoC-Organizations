@@ -128,7 +128,7 @@ publication, and refresh instructions.
 
 ## Run locally
 
-Requires **Node.js 20.11 or newer** and npm.
+Requires **Node.js 22.23.4 or newer** and npm. Node.js 24 LTS is recommended.
 
 ```sh
 git clone https://github.com/rohanmalhotracodes/GSoC-Organizations.git

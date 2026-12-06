@@ -85,6 +85,65 @@ test('loads 48 cards and then 48 more without navigation', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('updates GitHub stars without changing server markup before hydration', async ({
+  page,
+}) => {
+  const hydrationErrors: string[] = [];
+  page.on('console', (message) => {
+    if (/hydration|hydrated/i.test(message.text()))
+      hydrationErrors.push(message.text());
+  });
+  page.on('pageerror', (error) => {
+    if (/hydration|hydrated/i.test(error.message))
+      hydrationErrors.push(error.message);
+  });
+  await page.route(
+    'https://api.github.com/repos/rohanmalhotracodes/GSoC-Organizations',
+    (route) => route.fulfill({ json: { stargazers_count: 57 } }),
+  );
+
+  let releaseHydration = () => {};
+  const hydrationGate = new Promise<void>((resolve) => {
+    releaseHydration = resolve;
+  });
+  const holdExplorer = async (route: Route) => {
+    await hydrationGate;
+    await route.continue();
+  };
+  await page.route('**/src/components/Explorer.tsx*', holdExplorer);
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            localStorage.getItem('gsoc-organizations-github-stars') || 'null',
+          ),
+        ),
+      )
+      .toMatchObject({ count: 57 });
+    await expect(page.getByTestId('explorer')).toHaveAttribute(
+      'data-ready',
+      'false',
+    );
+    await expect(page.getByTestId('github-star-count')).toHaveText('6');
+    releaseHydration();
+    await ready(page);
+    await expect(page.getByTestId('github-star-count')).toHaveText('57');
+    expect(hydrationErrors).toEqual([]);
+  } finally {
+    releaseHydration();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+
+  await page.route(
+    'https://api.github.com/repos/rohanmalhotracodes/GSoC-Organizations',
+    (route) => route.fulfill({ json: { stargazers_count: 57 } }),
+  );
+  await page.goto('/org/numfocus/');
+  await expect(page.getByTestId('github-star-count')).toHaveText('57');
+});
+
 test('searches the complete directory, ranks names, and clears cleanly', async ({
   page,
 }) => {
@@ -331,7 +390,7 @@ test('profile presents original contributors and both available project links ac
 }) => {
   await page.goto('/org/numfocus/');
   await expect(
-    page.getByRole('heading', { name: 'Archived projects across years' }),
+    page.getByRole('heading', { name: 'Projects by year' }),
   ).toBeVisible();
   for (const year of [2026, 2025]) {
     await page.getByRole('tab', { name: String(year), exact: true }).click();

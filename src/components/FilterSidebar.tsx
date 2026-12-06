@@ -27,28 +27,15 @@ function toggle<T>(values: T[], value: T): T[] {
 }
 
 const filterIcons = {
-  filters: (
-    <>
-      <path d="M3 7h10m4 0h4M3 17h4m4 0h10" />
-      <circle cx="15" cy="7" r="2" />
-      <circle cx="9" cy="17" r="2" />
-    </>
-  ),
+  filters: <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z" />,
   quick: <path d="m13 2-10 12h9l-1 8 10-12h-9l1-8Z" />,
   year: (
     <>
       <rect x="4" y="5" width="16" height="16" rx="2" />
-      <path d="M8 3v4m8-4v4M4 11h16M8 15h.01M16 15h.01M8 18h.01M16 18h.01" />
+      <path d="M8 3v4m8-4v4M4 11h16" />
     </>
   ),
-  categories: (
-    <>
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
-    </>
-  ),
+  categories: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
   technologies: <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" />,
   topics: <path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17" />,
 };
