@@ -33,28 +33,28 @@ describe('independent archive publication', () => {
     expect(existsSync('scripts/tag-normalization.mjs')).toBe(false);
     expect(existsSync('scripts/refresh-project-code-urls.mjs')).toBe(false);
   });
-  it.each([
-    '/',
-    '/org/example/',
-    '/year/2026/',
-    '/about/',
-    '/organization-logos/new.png',
-  ])('passes %s to current deployment assets', async (path) => {
-    const original = new Response('current deployment', { status: 200 });
-    const next = vi.fn(async () => original);
-    const response = await onRequest({
-      request: new Request('https://gsocorganizations.xyz' + path),
-      next,
-    });
-    expect(response).toBe(original);
-    expect(next).toHaveBeenCalledOnce();
-  });
+  it.each(['/', '/org/numfocus/', '/year/2026/', '/about/'])(
+    'passes %s to current deployment assets',
+    async (path) => {
+      const original = new Response('current deployment', { status: 200 });
+      const next = vi.fn(async () => original);
+      const response = await onRequest({
+        request: new Request('https://gsocorganizations.xyz' + path),
+        next,
+      });
+      expect(response).toBe(original);
+      expect(next).toHaveBeenCalledOnce();
+    },
+  );
   it('preserves real 404 responses for absent profiles and withdrawn image URLs', async () => {
+    const next = vi.fn(async () => new Response('stale body', { status: 200 }));
     const response = await onRequest({
       request: new Request('https://gsocorganizations.xyz/org/removed/'),
-      next: async () => new Response('Not found', { status: 404 }),
+      next,
     });
     expect(response.status).toBe(404);
+    expect(next).not.toHaveBeenCalled();
+    expect(await response.text()).not.toContain('stale body');
   });
   it.each(['www.gsocorganizations.xyz', 'gsoc-organizations-ael.pages.dev'])(
     'redirects %s to the canonical domain',

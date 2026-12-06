@@ -10,4 +10,5 @@ test-results/
 data/official/candidate.ndjson
 
 /src/data/organizations.json
+/src/data/published-routes.json
 /api/repository-links.json

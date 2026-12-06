@@ -5,6 +5,7 @@ import GitHubStarButton from '../../components/GitHubStarButton';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
 import { buildTaxonomyHubs, hubSlug } from '../../lib/hubs';
+import { organizationMetaDescription } from '../../lib/seo';
 import type { Organization } from '../../types';
 
 const organizations = organizationsData as Organization[];
@@ -74,7 +75,7 @@ const organizationStructuredData = [
 
 <BaseLayout
   title={organization.name}
-  description={`${organization.description} Explore ${organization.totalProjects} historical GSoC projects across ${organization.participationCount} program years.`}
+  description={organizationMetaDescription(organization)}
   pageAboutId={organizationEntityId}
   structuredData={organizationStructuredData}
 >

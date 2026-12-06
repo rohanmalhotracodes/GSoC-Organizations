@@ -31,11 +31,44 @@ if (
   publication.projectRecords
 )
   throw new Error('Published project count mismatch.');
+const currentProfiles = new Map(
+  organizations.map((organization) => [
+    `/org/${organization.slug}/`,
+    organization,
+  ]),
+);
+const redirectSources = new Set();
+for (const redirect of read('data/profile-redirects.json')) {
+  const target = currentProfiles.get(redirect.to);
+  if (
+    !/^\/org\/[a-z0-9-]+\/$/.test(redirect.from) ||
+    currentProfiles.has(redirect.from) ||
+    redirectSources.has(redirect.from) ||
+    !target ||
+    target.name !== redirect.organizationName ||
+    !target.participations.some(
+      (participation) => participation.archiveUrl === redirect.evidenceUrl,
+    ) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(redirect.lastChecked)
+  )
+    throw new Error(`Invalid profile redirect: ${redirect.from}`);
+  redirectSources.add(redirect.from);
+}
 fs.mkdirSync('src/data', { recursive: true });
 fs.mkdirSync('api', { recursive: true });
 fs.writeFileSync(
   'src/data/organizations.json',
   JSON.stringify(organizations) + '\n',
+);
+// Edge routing must recognize this publication before consulting cached assets.
+fs.writeFileSync(
+  'src/data/published-routes.json',
+  JSON.stringify({
+    profiles: organizations.map((organization) => `/org/${organization.slug}/`),
+    logos: organizations
+      .map((organization) => organization.logo)
+      .filter(Boolean),
+  }) + '\n',
 );
 fs.writeFileSync(
   'api/repository-links.json',
