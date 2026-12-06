@@ -196,6 +196,19 @@
     "organizationProfile": "https://github.com/reactos",
     "source": "manual"
   },
+  "Robolectric": {
+    "repositories": [
+      {
+        "label": "Robolectric source repository",
+        "url": "https://github.com/robolectric/robolectric",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/robolectric",
+    "source": "manual"
+  },
   "Scilab": {
     "repositories": [
       {
