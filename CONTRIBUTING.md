@@ -45,7 +45,7 @@ to fork, clone, create a branch, verify a source, run checks, and open a PR.
 
 ## Local setup
 
-GSoC Organizations requires Node.js 20.11 or newer.
+GSoC Organizations requires Node.js 22.23.4 or newer. Node.js 24 LTS is recommended.
 
 ```sh
 git clone git@github.com:YOUR_USERNAME/GSoC-Organizations.git
