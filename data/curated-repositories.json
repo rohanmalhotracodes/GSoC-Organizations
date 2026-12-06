@@ -288,6 +288,19 @@
     "organizationProfile": "https://github.com/aboutcode-org",
     "source": "manual"
   },
+  "Audacity": {
+    "repositories": [
+      {
+        "label": "Audacity source repository",
+        "url": "https://github.com/audacity/audacity",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/audacity",
+    "source": "manual"
+  },
   "Ceph Foundation": {
     "repositories": [
       {
