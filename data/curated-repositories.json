@@ -723,6 +723,19 @@
     "organizationProfile": "https://github.com/zulip",
     "source": "manual"
   },
+  "Navidrome": {
+    "repositories": [
+      {
+        "label": "Navidrome source repository",
+        "url": "https://github.com/navidrome/navidrome",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/navidrome",
+    "source": "manual"
+  },
   "OSGeo (Open Source Geospatial Foundation)": {
     "repositories": [
       {
