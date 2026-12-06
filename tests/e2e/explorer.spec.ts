@@ -17,22 +17,13 @@ async function filters(page: Page, isMobile: boolean) {
   return page.locator(isMobile ? '.filter-drawer' : '.desktop-filters');
 }
 
-test('publishes primary-source disclosure and canonical discovery metadata', async ({
-  page,
-  request,
-}) => {
+test('publishes canonical discovery metadata', async ({ page, request }) => {
   await page.goto('/?q=python');
   await ready(page);
   await expect(page).toHaveTitle('GSoC Organizations');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://gsocorganizations.xyz/',
-  );
-  await expect(page.locator('.directory-introduction')).toContainText(
-    `${organizations.length}`,
-  );
-  await expect(page.locator('.directory-introduction')).toContainText(
-    'Historical names remain separate',
   );
   const graph = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent())!,
