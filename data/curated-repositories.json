@@ -396,6 +396,19 @@
     "organizationProfile": "https://src.fedoraproject.org/",
     "source": "manual"
   },
+  "FreeCAD": {
+    "repositories": [
+      {
+        "label": "FreeCAD source repository",
+        "url": "https://github.com/FreeCAD/FreeCAD",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/FreeCAD",
+    "source": "manual"
+  },
   "52°North Spatial Information Research GmbH": {
     "repositories": [
       {
