@@ -559,6 +559,19 @@
     "organizationProfile": "https://github.com/python",
     "source": "manual"
   },
+  "Qdrant": {
+    "repositories": [
+      {
+        "label": "Qdrant source repository",
+        "url": "https://github.com/qdrant/qdrant",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/qdrant",
+    "source": "manual"
+  },
   "CERN-HSF": {
     "repositories": [
       {
