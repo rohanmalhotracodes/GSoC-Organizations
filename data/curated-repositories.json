@@ -314,6 +314,19 @@
     "organizationProfile": "https://github.com/ceph",
     "source": "manual"
   },
+  "CVAT": {
+    "repositories": [
+      {
+        "label": "CVAT source repository",
+        "url": "https://github.com/cvat-ai/cvat",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/cvat-ai",
+    "source": "manual"
+  },
   "DBpedia": {
     "repositories": [
       {
