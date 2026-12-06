@@ -311,28 +311,6 @@ export default function Explorer({
 
           <ContributionAnnouncement compact />
 
-          {!shortlistOnly && (
-            <section
-              className="directory-introduction"
-              aria-label="About the GSoC organization directory"
-            >
-              <p>
-                Browse <strong>{organizations.length}</strong> Google Summer of
-                Code (GSoC) organization name records from{' '}
-                {options.years.at(-1)?.value}–{options.latestYear}, collected
-                directly from Google’s archive. Historical names remain separate
-                pending identity review.{' '}
-                <a href="/about/">Sources and data limitations</a>.
-              </p>
-              <nav aria-label="Browse the directory by subject">
-                <a href="/years/">Years</a>
-                <a href="/technologies/">Technologies</a>
-                <a href="/topics/">Topics</a>
-                <a href="/categories/">Categories</a>
-              </nav>
-            </section>
-          )}
-
           {results.length ? (
             <>
               <div className="organization-grid">

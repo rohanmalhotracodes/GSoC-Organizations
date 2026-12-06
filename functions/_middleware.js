@@ -2,12 +2,28 @@ import {
   DIRECTORY_AVAILABLE,
   isDirectoryPath,
 } from '../src/lib/site-status.js';
+import publishedRoutes from '../src/data/published-routes.json';
+import profileRedirects from '../data/profile-redirects.json';
 
 const CANONICAL_HOST = 'gsocorganizations.xyz';
 const REDIRECT_HOSTS = new Set([
   `www.${CANONICAL_HOST}`,
   'gsoc-organizations-ael.pages.dev',
 ]);
+const PROFILE_PATHS = new Set(publishedRoutes.profiles);
+const LOGO_PATHS = new Set(publishedRoutes.logos);
+const PROFILE_REDIRECTS = new Map(
+  profileRedirects.map(({ from, to }) => [from, to]),
+);
+
+const NOT_FOUND_HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | GSoC Organizations</title>
+</head><body><main><h1>That page is not in the archive.</h1>
+<p>This address does not belong to the current directory.</p>
+<p><a href="/">Browse GSoC Organizations</a> or <a href="/about/">read about the data</a>.</p>
+</main></body></html>`;
 
 // Do not consult ASSETS for withdrawn routes: it can return cached HTML from
 // an earlier deployment even after the corresponding source files are gone.
@@ -34,10 +50,15 @@ nav a{color:#a84600;font-weight:650;line-height:1.5}
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const profilePath = url.pathname.replace(/\/?$/, '/');
+  const replacement = DIRECTORY_AVAILABLE
+    ? PROFILE_REDIRECTS.get(profilePath)
+    : undefined;
 
-  if (REDIRECT_HOSTS.has(url.hostname)) {
-    url.hostname = CANONICAL_HOST;
-    url.protocol = 'https:';
+  if (REDIRECT_HOSTS.has(url.hostname) || replacement) {
+    if (REDIRECT_HOSTS.has(url.hostname)) url.hostname = CANONICAL_HOST;
+    if (url.hostname === CANONICAL_HOST) url.protocol = 'https:';
+    if (replacement) url.pathname = replacement;
 
     return Response.redirect(url.toString(), 301);
   }
@@ -51,6 +72,23 @@ export async function onRequest(context) {
         'Cache-Control': 'no-store',
         'CDN-Cache-Control': 'no-store',
         'Cloudflare-CDN-Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  if (
+    (url.pathname.startsWith('/org/') && !PROFILE_PATHS.has(profilePath)) ||
+    (url.pathname.startsWith('/organization-logos/') &&
+      !LOGO_PATHS.has(url.pathname))
+  ) {
+    // An absent asset may still have a cached 200 from a previous deployment.
+    // Return a new 404 without reading that withdrawn body from ASSETS.
+    return new Response(NOT_FOUND_HTML, {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex',
       },
     });
   }
