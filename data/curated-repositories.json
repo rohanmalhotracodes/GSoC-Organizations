@@ -1575,11 +1575,11 @@
     "organizationProfile": "https://github.com/coreboot",
     "source": "manual"
   },
-  "Kotlin": {
+  "Kotlin Foundation": {
     "repositories": [
       {
-        "label": "Official repositories",
-        "url": "https://github.com/jetbrains/kotlin",
+        "label": "Kotlin source repository",
+        "url": "https://github.com/JetBrains/kotlin",
         "host": "GitHub",
         "verified": true,
         "lastChecked": "2026-12-07"
