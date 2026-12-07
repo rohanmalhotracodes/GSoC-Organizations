@@ -1574,5 +1574,18 @@
     ],
     "organizationProfile": "https://github.com/coreboot",
     "source": "manual"
+  },
+  "Kotlin": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/jetbrains/kotlin",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/JetBrains",
+    "source": "manual"
   }
 }
