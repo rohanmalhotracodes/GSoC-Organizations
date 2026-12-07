@@ -196,6 +196,19 @@
     "organizationProfile": "https://github.com/reactos",
     "source": "manual"
   },
+  "Robolectric": {
+    "repositories": [
+      {
+        "label": "Robolectric source repository",
+        "url": "https://github.com/robolectric/robolectric",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/robolectric",
+    "source": "manual"
+  },
   "Scilab": {
     "repositories": [
       {
@@ -1536,17 +1549,43 @@
     "organizationProfile": "https://github.com/mzmine",
     "source": "manual"
   },
-  "Robolectric": {
+  "Open Technologies Alliance - GFOSS": {
     "repositories": [
       {
-        "label": "Robolectric source repository",
-        "url": "https://github.com/robolectric/robolectric",
+        "label": "Official repositories",
+        "url": "https://github.com/eellak",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-06"
+        "lastChecked": "2026-12-07"
       }
     ],
-    "organizationProfile": "https://github.com/robolectric",
+    "organizationProfile": "https://github.com/eellak",
+    "source": "manual"
+  },
+  "AOSSIE - The Australian National University's Open-Source Software Innovation and Education": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/AOSSIE-Org",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/AOSSIE-Org",
+    "source": "manual"
+  },
+  "coreboot": {
+    "repositories": [
+      {
+        "label": "coreboot source repository (read-only mirror)",
+        "url": "https://github.com/coreboot/coreboot",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/coreboot",
     "source": "manual"
   }
 }
