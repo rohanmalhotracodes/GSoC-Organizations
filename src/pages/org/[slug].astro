@@ -63,6 +63,13 @@ const organizationStructuredData = [
     '@type': 'Organization',
     '@id': organizationEntityId,
     name: organization.name,
+    ...(organization.historicalNames
+      ? {
+          alternateName: organization.historicalNames.filter(
+            (name) => name !== organization.name,
+          ),
+        }
+      : {}),
     description: organization.description,
     ...(organization.logo
       ? { logo: new URL(organization.logo, Astro.site).href }
@@ -253,6 +260,27 @@ const organizationStructuredData = [
 
     <div class="detail-layout">
       <div class="detail-main">
+        {
+          organization.contributionGuide && (
+            <section
+              class="detail-card contribution-guide-card"
+              aria-labelledby="contribution-heading"
+            >
+              <div class="section-heading">
+                <h2 id="contribution-heading">Start contributing</h2>
+              </div>
+              <p>{organization.contributionHint}</p>
+              <a
+                class="button secondary-button"
+                href={organization.contributionGuide}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read the contribution guide ↗
+              </a>
+            </section>
+          )
+        }
         <section
           class="detail-card participation-card"
           aria-labelledby="participation-heading"
@@ -336,6 +364,13 @@ const organizationStructuredData = [
                         </a>
                       )}
                     </div>
+                    {participation.organizationName &&
+                      participation.organizationName !== organization.name && (
+                        <p class="historical-organization-name">
+                          Listed in Google's archive as{' '}
+                          {participation.organizationName}.
+                        </p>
+                      )}
                     {participation.projects.length ? (
                       <div class="project-card-grid">
                         {participation.projects.map((project) => (

@@ -132,6 +132,16 @@ For a missing project code-submission link, add a record to
 [the manual review checklist](./docs/data-discrepancies.md). Source archive files
 are importer output; keep corrections separate so refreshes preserve them.
 
+For an official contribution guide, edit `data/contribution-guides.json` under
+its exact organization name. Include the HTTPS `url`, an organization-controlled
+`evidenceUrl`, an original `startingPoint` summary, and `lastChecked` (YYYY-MM-DD).
+Verify the destination and summarize it in your own words. Guides appear on
+profiles; technology shortlists require a verified repository too.
+
+Identity corrections require a separate evidence review. See
+[profile URL continuity](./docs/profile-url-migrations.md). Do not merge records
+just because they share a website or resemble each other's names.
+
 ### 4. Validate the change
 
 ```sh
