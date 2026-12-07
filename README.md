@@ -21,15 +21,6 @@
   <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/graphs/contributors"><img src="https://img.shields.io/github/contributors/rohanmalhotracodes/GSoC-Organizations?style=flat&amp;color=f5a800" alt="GitHub contributors"></a>
   <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rohanmalhotracodes/GSoC-Organizations/ci.yml?branch=main&amp;style=flat&amp;label=CI" alt="CI status on main"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-f5a800?style=flat" alt="License: AGPL-3.0-only"></a>
-  <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations"><img src="https://hits.sh/github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/README.md.svg?style=flat&amp;label=README%20views&amp;color=f5a800" alt="README badge views"></a>
-</p>
-
-<p align="center">
-  <a href="https://gsocorganizations.xyz/"><strong>Explore the website</strong></a>
-  · <a href="#interface">Screenshots</a>
-  · <a href="#run-locally">Run locally</a>
-  · <a href="./CONTRIBUTING.md">Contribute</a>
-  · <a href="#data-provenance-and-acknowledgment">Data provenance</a>
 </p>
 
 ## About
@@ -47,8 +38,10 @@ website. Historical participation does not confirm selection for a future progra
 |  **2016–2026**   |         **645**          |       **2,135**       |       **12,047**       |
 
 Counts describe the [published source archive](./data/official/publication.json).
-Different historical names remain separate pending identity review; **645 is not
-a verified count of distinct communities**.
+The source has **645 exact-name groups**, not a verified count of distinct
+communities. The directory currently shows **641 profiles** after a documented
+[52°North identity review](./data/organization-identities.json) joined five
+historical names. Other uncertain identities remain separate.
 
 ## What you can do
 
@@ -159,15 +152,17 @@ Before running browser tests for the first time, install Chromium with
 
 **Astro · React · TypeScript · CSS · Vitest · Playwright · Cloudflare Pages**
 
-| Location                                                             | Contents                                                             |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [`src/`](./src/)                                                     | Pages, interactive components, styles, and application logic         |
-| [`data/official/`](./data/official/)                                 | Published Google archive and provenance records                      |
-| [`data/curated-repositories.json`](./data/curated-repositories.json) | Manually verified repository destinations                            |
-| [`data/project-corrections.json`](./data/project-corrections.json)   | Evidence-backed project-link corrections                             |
-| [`scripts/`](./scripts/)                                             | Importing, verification, data preparation, and validation            |
-| [`tests/`](./tests/)                                                 | Unit and browser tests                                               |
-| [`docs/`](./docs/)                                                   | Contribution walkthroughs, source documentation, and review policies |
+| Location                                                                   | Contents                                                             |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`src/`](./src/)                                                           | Pages, interactive components, styles, and application logic         |
+| [`data/official/`](./data/official/)                                       | Published Google archive and provenance records                      |
+| [`data/curated-repositories.json`](./data/curated-repositories.json)       | Manually verified repository destinations                            |
+| [`data/contribution-guides.json`](./data/contribution-guides.json)         | Official contribution guides and reviewed starting points            |
+| [`data/organization-identities.json`](./data/organization-identities.json) | Evidence for manually reviewed historical identities                 |
+| [`data/project-corrections.json`](./data/project-corrections.json)         | Evidence-backed project-link corrections                             |
+| [`scripts/`](./scripts/)                                                   | Importing, verification, data preparation, and validation            |
+| [`tests/`](./tests/)                                                       | Unit and browser tests                                               |
+| [`docs/`](./docs/)                                                         | Contribution walkthroughs, source documentation, and review policies |
 
 ## Contributing
 

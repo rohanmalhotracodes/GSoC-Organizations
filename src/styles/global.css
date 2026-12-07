@@ -27,6 +27,18 @@
   font-synthesis: none;
 }
 
+.contribution-guide-card > p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.historical-organization-name {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
 .withdrawal-page {
   width: min(920px, calc(100% - 40px));
   min-height: 55vh;
@@ -481,6 +493,27 @@ html.organization-view-loading .site-loading {
   max-width: var(--content);
   margin: 0 auto;
   padding: 22px 28px 28px;
+}
+
+.directory-discovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 28px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.directory-discovery a {
+  color: var(--blue-dark);
+  text-underline-offset: 3px;
+}
+
+.directory-loading {
+  padding: 32px 0;
+  color: var(--text-secondary);
 }
 
 .desktop-filters {

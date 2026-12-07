@@ -71,12 +71,19 @@ function FilterGroup({
   sortBy?: OptionSort;
 }) {
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const headingId = `filter-${title.replaceAll(' ', '-').toLowerCase()}`;
 
   const matchingOptions = useMemo(
     () => filterAndSortOptions(options, query, sortBy),
     [options, query, sortBy],
   );
+  const visibleOptions =
+    expanded || query.trim()
+      ? matchingOptions
+      : matchingOptions.filter(
+          (option, index) => index < 32 || values.includes(option.value),
+        );
 
   return (
     <section className="filter-group" aria-labelledby={headingId}>
@@ -111,7 +118,7 @@ function FilterGroup({
       )}
 
       <div className="filter-options">
-        {matchingOptions.map((option) => (
+        {visibleOptions.map((option) => (
           <label className="check-row" key={option.value}>
             <input
               type="checkbox"
@@ -127,6 +134,16 @@ function FilterGroup({
           <p className="filter-no-results">No matching options</p>
         )}
       </div>
+      {!query.trim() && matchingOptions.length > 32 && (
+        <button
+          className="show-options-button"
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded ? 'Show fewer' : `Show all ${matchingOptions.length}`}
+        </button>
+      )}
     </section>
   );
 }
