@@ -136,6 +136,10 @@ test('updates GitHub stars without changing server markup before hydration', asy
   );
   await page.goto('/org/numfocus/');
   await expect(page.getByTestId('github-star-count')).toHaveText('57');
+  await expect(page.getByTestId('github-star-count')).not.toHaveAttribute(
+    'aria-label',
+    'GitHub star count unavailable',
+  );
 });
 
 test('keeps an unavailable star count neutral when GitHub cannot be reached', async ({

@@ -486,6 +486,7 @@ const jsonLd = {
             // React owns island content; update it through the event below.
             if (element.closest('astro-island')) return;
             element.textContent = formattedCount;
+            element.removeAttribute('aria-label');
           });
           statusElements.forEach((element) => {
             element.textContent = `${formattedCount} GitHub ${count === 1 ? 'star' : 'stars'}`;
