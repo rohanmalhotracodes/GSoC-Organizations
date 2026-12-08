@@ -5306,5 +5306,96 @@
     ],
     "organizationProfile": "https://github.com/xi-editor",
     "source": "manual"
+  },
+  "Open Roberta Lab": {
+    "repositories": [
+      {
+        "label": "Open Roberta Lab source repository",
+        "url": "https://github.com/OpenRoberta/openroberta-lab",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/OpenRoberta",
+    "source": "manual"
+  },
+  "radare2": {
+    "repositories": [
+      {
+        "label": "radare2 source repository",
+        "url": "https://github.com/radareorg/radare2",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/radareorg",
+    "source": "manual"
+  },
+  "Scala": {
+    "repositories": [
+      {
+        "label": "Official Scala repositories",
+        "url": "https://github.com/scala",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/scala",
+    "source": "manual"
+  },
+  "St. Jude Children's Research Hospital": {
+    "repositories": [
+      {
+        "label": "Official St. Jude GSoC repositories",
+        "url": "https://github.com/stjude-rust-labs",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/stjude-rust-labs",
+    "source": "manual"
+  },
+  "The Mifos Initiative": {
+    "repositories": [
+      {
+        "label": "Official Mifos repositories",
+        "url": "https://github.com/openMF",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/openMF",
+    "source": "manual"
+  },
+  "Weaviate": {
+    "repositories": [
+      {
+        "label": "Weaviate source repository",
+        "url": "https://github.com/weaviate/weaviate",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/weaviate",
+    "source": "manual"
+  },
+  "Zulip Open Source Project": {
+    "repositories": [
+      {
+        "label": "Zulip source repository",
+        "url": "https://github.com/zulip/zulip",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/zulip",
+    "source": "manual"
   }
 }
