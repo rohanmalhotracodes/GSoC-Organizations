@@ -98,6 +98,19 @@
     "organizationProfile": "https://github.com/freebsd",
     "source": "manual"
   },
+  "FreeType": {
+    "repositories": [
+      {
+        "label": "FreeType source repository",
+        "url": "https://gitlab.freedesktop.org/freetype/freetype",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://gitlab.freedesktop.org/freetype",
+    "source": "manual"
+  },
   "Debian": {
     "repositories": [
       {
