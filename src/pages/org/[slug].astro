@@ -81,7 +81,7 @@ const organizationStructuredData = [
 ---
 
 <BaseLayout
-  title={organization.name}
+  title={`${organization.name} | GSoC Projects & Participation`}
   description={organizationMetaDescription(organization)}
   pageAboutId={organizationEntityId}
   structuredData={organizationStructuredData}
@@ -218,7 +218,18 @@ const organizationStructuredData = [
               {organization.participationCount}
             </dd>
           </div>
-          <div><dt>Most recent</dt><dd>{organization.latestYear}</dd></div>
+          <div>
+            <dt>Most recent</dt>
+            <dd>
+              <a
+                class="participation-year-link"
+                href={`/year/${organization.latestYear}/`}
+                aria-label={`Browse GSoC ${organization.latestYear} organizations`}
+              >
+                {organization.latestYear}
+              </a>
+            </dd>
+          </div>
         </dl>
         <div class="hero-actions">
           {

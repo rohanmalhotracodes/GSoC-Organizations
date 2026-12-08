@@ -10,6 +10,52 @@ const routes = JSON.parse(
   readFileSync('src/data/published-routes.json', 'utf8'),
 );
 
+test('links profiles to the matching program year without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    for (const organization of [
+      organizations.find((organization) => organization.slug === 'numfocus')!,
+      organizations.find((organization) => organization.latestYear === 2016)!,
+    ]) {
+      await page.goto(`/org/${organization.slug}/`);
+      await expect(page).toHaveTitle(
+        `${organization.name} | GSoC Projects & Participation`,
+      );
+      const yearLink = page.getByRole('link', {
+        name: `Browse GSoC ${organization.latestYear} organizations`,
+        exact: true,
+      });
+      await expect(yearLink).toBeVisible();
+      await expect(yearLink).toHaveAttribute(
+        'href',
+        `/year/${organization.latestYear}/`,
+      );
+      await yearLink.click();
+      await expect(page).toHaveURL(`/year/${organization.latestYear}/`);
+      await expect(page.getByRole('heading', { level: 1 })).toContainText(
+        String(organization.latestYear),
+      );
+      await expect(
+        page
+          .locator('.hub-org-grid')
+          .getByRole('link')
+          .filter({
+            has: page.getByText(organization.name, { exact: true }),
+          }),
+      ).toHaveCount(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test('exposes the current year before filters without JavaScript and sends only 48 records', async ({
   browser,
   baseURL,

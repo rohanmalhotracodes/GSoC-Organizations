@@ -197,7 +197,7 @@ test('opens profile in a new tab by clicking the card body', async ({
   await page.locator('.org-card p').click();
   const popup = await popupPromise;
   await popup.waitForLoadState();
-  await expect(popup).toHaveTitle('NumFOCUS');
+  await expect(popup).toHaveTitle('NumFOCUS | GSoC Projects & Participation');
   await expect(
     popup.getByRole('heading', { level: 1, name: 'NumFOCUS' }),
   ).toBeVisible();

@@ -1520,6 +1520,18 @@ html.organization-view-loading .site-loading {
   font-weight: 780;
 }
 
+.participation-year-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+
+.participation-year-link:hover {
+  color: var(--blue-dark);
+  text-decoration-color: currentColor;
+}
+
 .detail-layout {
   margin-top: 22px;
 }
