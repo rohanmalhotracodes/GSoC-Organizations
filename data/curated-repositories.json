@@ -566,6 +566,19 @@
     "organizationProfile": "https://github.com/openstreetmap",
     "source": "manual"
   },
+  "Polypheny": {
+    "repositories": [
+      {
+        "label": "Polypheny source repository",
+        "url": "https://github.com/polypheny/Polypheny-DB",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/polypheny",
+    "source": "manual"
+  },
   "Blender Foundation": {
     "repositories": [
       {
