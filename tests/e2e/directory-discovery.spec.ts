@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { sortOrganizations } from '../../src/lib/filter';
+import { buildTaxonomyHubs } from '../../src/lib/hubs';
+import type { Organization } from '../../src/types';
 import type { OrganizationSummary } from '../../src/types';
 
 const organizations: OrganizationSummary[] = JSON.parse(
@@ -103,33 +105,9 @@ test('preserves saved profiles after a reviewed identity merge', async ({
   );
 });
 
-test('offers verified language starting points and keeps historical names on the consolidated profile', async ({
+test('keeps verified contribution guides and historical names on consolidated profiles', async ({
   page,
 }) => {
-  for (const [slug, label] of [
-    ['python', 'Python'],
-    ['javascript', 'JavaScript'],
-  ]) {
-    await page.goto(`/technology/${slug}/`);
-    await expect(page).toHaveTitle(`GSoC Organizations Using ${label}`);
-    const starts = page.locator('.starting-points-grid');
-    await expect(starts.locator('li')).toHaveCount(3);
-    await expect(
-      starts.getByRole('link', { name: 'Repository ↗' }),
-    ).toHaveCount(3);
-    await expect(
-      starts.getByRole('link', { name: 'Contribution guide ↗' }),
-    ).toHaveCount(3);
-    expect(
-      await page
-        .locator('body')
-        .evaluate(
-          (body) =>
-            body.innerHTML.indexOf('starting-points-heading') <
-            body.innerHTML.indexOf('hub-list-heading'),
-        ),
-    ).toBe(true);
-  }
   await page.goto('/org/llvm-compiler-infrastructure/');
   await expect(
     page.getByRole('link', { name: 'Repository', exact: true }),
@@ -191,5 +169,39 @@ test('finds a reviewed organization by its earlier name and deduplicates its sav
     );
   } finally {
     await profile.close();
+  }
+});
+
+test('taxonomy indexes open matching Explorer filters with the homepage canonical', async ({
+  page,
+}) => {
+  const cases = [
+    ['technology', '/technologies/', 'cpp'],
+    ['topic', '/topics/', 'ai'],
+    ['category', '/categories/', undefined],
+  ] as const;
+  for (const [kind, index, slug] of cases) {
+    const hubs = buildTaxonomyHubs(organizations as Organization[], kind);
+    const hub = (slug ? hubs.find((entry) => entry.slug === slug) : hubs[0])!;
+    await page.goto(index);
+    await page
+      .locator('.hub-index-grid a')
+      .filter({ has: page.getByText(hub.label, { exact: true }) })
+      .click();
+    await expect(page).toHaveURL(new URL(hub.filterUrl, page.url()).href);
+    await expect(page.getByTestId('explorer')).toHaveAttribute(
+      'data-ready',
+      'true',
+    );
+    await expect(page.locator('.results-toolbar').first()).toContainText(
+      String(hub.organizationCount),
+    );
+    await expect(page.locator('.org-card')).toHaveCount(
+      Math.min(48, hub.organizationCount),
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://gsocorganizations.xyz/',
+    );
   }
 });

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { GITHUB_REPOSITORY_URL, GITHUB_STAR_FALLBACK } from '../lib/github';
+import { GITHUB_REPOSITORY_URL } from '../lib/github';
 
 export default function GitHubStarButton() {
-  const [starCount, setStarCount] = useState(GITHUB_STAR_FALLBACK);
+  const [starCount, setStarCount] = useState<number | null>(null);
 
   useEffect(() => {
     const updateCount = (event: Event) => {
@@ -41,8 +41,11 @@ export default function GitHubStarButton() {
         data-github-star-count
         data-testid="github-star-count"
         aria-live="polite"
+        aria-label={
+          starCount === null ? 'GitHub star count unavailable' : undefined
+        }
       >
-        {new Intl.NumberFormat().format(starCount)}
+        {starCount === null ? '—' : new Intl.NumberFormat().format(starCount)}
       </span>
     </a>
   );

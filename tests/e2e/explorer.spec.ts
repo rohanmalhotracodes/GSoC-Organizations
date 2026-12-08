@@ -42,7 +42,7 @@ test('publishes canonical discovery metadata', async ({ page, request }) => {
   );
 });
 
-test('serves complete annual hubs and thresholded taxonomy pages', async ({
+test('serves complete annual hubs and taxonomy filter indexes', async ({
   page,
   request,
 }) => {
@@ -54,13 +54,7 @@ test('serves complete annual hubs and thresholded taxonomy pages', async ({
   await expect(
     page.getByRole('navigation', { name: 'Breadcrumb' }),
   ).toContainText('Years');
-  for (const path of [
-    '/years/',
-    '/technologies/',
-    '/topics/',
-    '/categories/',
-    '/technology/cpp/',
-  ])
+  for (const path of ['/years/', '/technologies/', '/topics/', '/categories/'])
     expect((await request.get(path)).status()).toBe(200);
   await page.goto(`/new-in-${latest}/`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -126,7 +120,7 @@ test('updates GitHub stars without changing server markup before hydration', asy
       'data-ready',
       'false',
     );
-    await expect(page.getByTestId('github-star-count')).toHaveText('6');
+    await expect(page.getByTestId('github-star-count')).toHaveText('—');
     releaseHydration();
     await ready(page);
     await expect(page.getByTestId('github-star-count')).toHaveText('57');
@@ -142,6 +136,24 @@ test('updates GitHub stars without changing server markup before hydration', asy
   );
   await page.goto('/org/numfocus/');
   await expect(page.getByTestId('github-star-count')).toHaveText('57');
+});
+
+test('keeps an unavailable star count neutral when GitHub cannot be reached', async ({
+  page,
+}) => {
+  await page.route(
+    'https://api.github.com/repos/rohanmalhotracodes/GSoC-Organizations',
+    (route) => route.fulfill({ status: 503, json: { message: 'Unavailable' } }),
+  );
+  for (const path of ['/', '/org/numfocus/']) {
+    await page.goto(path);
+    const count = page.getByTestId('github-star-count');
+    await expect(count).toHaveText('—');
+    await expect(count).toHaveAttribute(
+      'aria-label',
+      'GitHub star count unavailable',
+    );
+  }
 });
 
 test('searches the complete directory, ranks names, and clears cleanly', async ({

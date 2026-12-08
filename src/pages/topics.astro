@@ -11,10 +11,10 @@ const hubs = buildTaxonomyHubs(data as Organization[], 'topic');
   description="Browse Google Summer of Code organizations by topic, using labels from Google’s public archive."
   eyebrow="Browse organizations"
   heading="GSoC topics"
-  intro={`Explore ${hubs.length} topics from the latest exact-name organization records in Google’s archive. Historical names remain separate pending identity review.`}
+  intro={`Select one of ${hubs.length} topics to filter organizations in the Explorer using labels from Google’s archive.`}
   hubs={hubs.map((hub) => ({
     label: hub.label,
-    href: `/topic/${hub.slug}/`,
+    href: hub.filterUrl,
     count: hub.organizationCount,
     detail: 'organization name records',
   }))}
@@ -26,9 +26,9 @@ const hubs = buildTaxonomyHubs(data as Organization[], 'topic');
         'Technology, topic, and category labels come from Google’s organization records. Only whitespace and case variants are combined.',
     },
     {
-      question: 'Which labels have their own page?',
+      question: 'How do I view organizations for a label?',
       answer:
-        'Technology and topic pages require at least three organization name records. Every category has its own page.',
+        'Select a label to open the Explorer with that filter applied. Technology, topic, and category filters can be combined with participation years.',
     },
     {
       question: 'Are these verified unique organizations?',

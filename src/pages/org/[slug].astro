@@ -4,17 +4,9 @@ import ContributionAnnouncement from '../../components/ContributionAnnouncement'
 import GitHubStarButton from '../../components/GitHubStarButton';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
-import { buildTaxonomyHubs, hubSlug } from '../../lib/hubs';
+import { taxonomyFilterUrl } from '../../lib/hubs';
 import { organizationMetaDescription } from '../../lib/seo';
 import type { Organization } from '../../types';
-
-const organizations = organizationsData as Organization[];
-const technologyHubSlugs = new Set(
-  buildTaxonomyHubs(organizations, 'technology').map((hub) => hub.slug),
-);
-const topicHubSlugs = new Set(
-  buildTaxonomyHubs(organizations, 'topic').map((hub) => hub.slug),
-);
 
 export function getStaticPaths() {
   return (organizationsData as Organization[]).map((organization) => ({
@@ -162,7 +154,7 @@ const organizationStructuredData = [
             ).map((category) => (
               <a
                 class="category-label"
-                href={`/category/${hubSlug(category)}/`}
+                href={taxonomyFilterUrl('category', category)}
               >
                 {category}
               </a>
@@ -176,16 +168,14 @@ const organizationStructuredData = [
             <span class="taxonomy-label">Technologies</span>
             <div class="tag-row">
               {
-                organization.technologies.map((technology) => {
-                  const slug = hubSlug(technology);
-                  return technologyHubSlugs.has(slug) ? (
-                    <a class="tag" href={`/technology/${slug}/`}>
-                      {technology}
-                    </a>
-                  ) : (
-                    <span class="tag">{technology}</span>
-                  );
-                })
+                organization.technologies.map((technology) => (
+                  <a
+                    class="tag"
+                    href={taxonomyFilterUrl('technology', technology)}
+                  >
+                    {technology}
+                  </a>
+                ))
               }
             </div>
           </div>
@@ -193,16 +183,11 @@ const organizationStructuredData = [
             <span class="taxonomy-label">Topics</span>
             <div class="tag-row">
               {
-                organization.topics.map((topic) => {
-                  const slug = hubSlug(topic);
-                  return topicHubSlugs.has(slug) ? (
-                    <a class="tag muted" href={`/topic/${slug}/`}>
-                      {topic}
-                    </a>
-                  ) : (
-                    <span class="tag muted">{topic}</span>
-                  );
-                })
+                organization.topics.map((topic) => (
+                  <a class="tag muted" href={taxonomyFilterUrl('topic', topic)}>
+                    {topic}
+                  </a>
+                ))
               }
             </div>
           </div>

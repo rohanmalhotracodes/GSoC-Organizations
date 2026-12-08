@@ -1,11 +1,7 @@
 import type { APIRoute } from 'astro';
 import data from '../data/organizations.json';
 import publication from '../../data/official/publication.json';
-import {
-  buildYearHubs,
-  buildTaxonomyHubs,
-  buildFirstTimeHub,
-} from '../lib/hubs';
+import { buildYearHubs, buildFirstTimeHub } from '../lib/hubs';
 import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
 import type { Organization } from '../types';
 import { archiveModifiedDate } from '../lib/seo';
@@ -22,11 +18,6 @@ export const GET: APIRoute = ({ site }) => {
     '/categories/',
     ...organizations.map((org) => `/org/${org.slug}/`),
     ...buildYearHubs(organizations).map((hub) => `/year/${hub.year}/`),
-    ...(['technology', 'topic', 'category'] as const).flatMap((kind) =>
-      buildTaxonomyHubs(organizations, kind).map(
-        (hub) => `/${kind}/${hub.slug}/`,
-      ),
-    ),
     `/new-in-${buildFirstTimeHub(organizations).year}/`,
     ...Array.from(
       {

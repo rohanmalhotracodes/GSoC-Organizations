@@ -4,6 +4,7 @@ import {
 } from '../src/lib/site-status.js';
 import publishedRoutes from '../src/data/published-routes.json';
 import profileRedirects from '../data/profile-redirects.json';
+import taxonomyRedirects from '../data/taxonomy-page-redirects.json';
 
 const CANONICAL_HOST = 'gsocorganizations.xyz';
 const REDIRECT_HOSTS = new Set([
@@ -15,6 +16,7 @@ const LOGO_PATHS = new Set(publishedRoutes.logos);
 const PROFILE_REDIRECTS = new Map(
   profileRedirects.map(({ from, to }) => [from, to]),
 );
+const TAXONOMY_REDIRECTS = new Map(Object.entries(taxonomyRedirects));
 
 const NOT_FOUND_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -54,11 +56,19 @@ export async function onRequest(context) {
   const replacement = DIRECTORY_AVAILABLE
     ? PROFILE_REDIRECTS.get(profilePath)
     : undefined;
+  const taxonomyDestination = DIRECTORY_AVAILABLE
+    ? TAXONOMY_REDIRECTS.get(profilePath)
+    : undefined;
 
-  if (REDIRECT_HOSTS.has(url.hostname) || replacement) {
+  if (REDIRECT_HOSTS.has(url.hostname) || replacement || taxonomyDestination) {
     if (REDIRECT_HOSTS.has(url.hostname)) url.hostname = CANONICAL_HOST;
     if (url.hostname === CANONICAL_HOST) url.protocol = 'https:';
     if (replacement) url.pathname = replacement;
+    if (taxonomyDestination) {
+      const destination = new URL(taxonomyDestination, url.origin);
+      url.pathname = destination.pathname;
+      url.search = destination.search;
+    }
 
     return Response.redirect(url.toString(), 301);
   }
@@ -77,6 +87,7 @@ export async function onRequest(context) {
   }
 
   if (
+    /^\/(?:technology|topic|category)(?:\/|$)/.test(url.pathname) ||
     (url.pathname.startsWith('/data/organizations-') &&
       url.pathname !== publishedRoutes.directoryDataUrl) ||
     (url.pathname.startsWith('/org/') && !PROFILE_PATHS.has(profilePath)) ||

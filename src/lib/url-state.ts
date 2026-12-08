@@ -3,10 +3,14 @@ import type { FilterState, SortKey } from '../types';
 
 const validSorts = new Set<SortKey>(['recent', 'projects', 'years', 'name']);
 
-function list(params: URLSearchParams, key: string): string[] {
+function list(
+  params: URLSearchParams,
+  key: string,
+  splitCommas = false,
+): string[] {
   return params
     .getAll(key)
-    .flatMap((value) => value.split(','))
+    .flatMap((value) => (splitCommas ? value.split(',') : [value]))
     .map((value) => value.trim())
     .filter(Boolean);
 }
@@ -15,7 +19,7 @@ export function parseFilterState(search: string): FilterState {
   const params = new URLSearchParams(
     search.startsWith('?') ? search.slice(1) : search,
   );
-  const years = list(params, 'year')
+  const years = list(params, 'year', true)
     .map(Number)
     .filter((year) => Number.isInteger(year) && year >= 2005 && year <= 2100);
   const sortValue = params.get('sort');

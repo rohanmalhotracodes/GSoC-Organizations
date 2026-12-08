@@ -22,4 +22,14 @@ describe('URL state', () => {
     expect(state.years).toEqual([]);
     expect(state.sort).toBe('recent');
   });
+
+  it('preserves exact tag punctuation and repeated filters', () => {
+    const state = parseFilterState(
+      '?year=2026,2025&technology=C%2B%2B&technology=c%2B%2B&topic=AI%2C',
+    );
+    expect(state.years).toEqual([2026, 2025]);
+    expect(state.technologies).toEqual(['C++', 'c++']);
+    expect(state.topics).toEqual(['AI,']);
+    expect(parseFilterState(serializeFilterState(state))).toEqual(state);
+  });
 });

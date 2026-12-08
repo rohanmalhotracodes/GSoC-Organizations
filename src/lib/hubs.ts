@@ -8,6 +8,7 @@ export type TaxonomyHub = {
   kind: TaxonomyHubKind;
   label: string;
   slug: string;
+  filterUrl: string;
   organizations: Organization[];
   organizationCount: number;
   totalProjects: number;
@@ -33,6 +34,16 @@ const fieldForKind = {
   topic: 'topics',
   category: 'category',
 } as const;
+
+export function taxonomyFilterUrl(
+  kind: TaxonomyHubKind,
+  labels: string | string[],
+) {
+  const params = new URLSearchParams();
+  for (const label of typeof labels === 'string' ? [labels] : labels)
+    params.append(kind, label);
+  return `/?${params}`;
+}
 
 export const hubSlug = (value: string) =>
   value
@@ -113,6 +124,7 @@ export function buildTaxonomyHubs(
         kind,
         label: preferredLabel(slug, group.labels),
         slug,
+        filterUrl: taxonomyFilterUrl(kind, [...group.labels.keys()].sort()),
         organizations: hubOrganizations,
         organizationCount: hubOrganizations.length,
         totalProjects: hubOrganizations.reduce(
