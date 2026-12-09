@@ -5436,5 +5436,19 @@
     ],
     "organizationProfile": "https://github.com/biojs",
     "source": "manual"
+  },
+
+  "Zendalona": {
+    "repositories": [
+      {
+        "label": "Zendalona repositories",
+        "url": "https://github.com/zendalona",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/zendalona",
+    "source": "manual"
   }
 }
