@@ -7198,10 +7198,10 @@
         "url": "https://repo.or.cz/nftables.git",
         "host": "Self-hosted Git",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-22"
       }
     ],
-    "organizationProfile": "https://repo.or.cz/nftables.git",
+    "organizationProfile": "https://www.netfilter.org/mirrors.html#git",
     "source": "manual"
   },
   "The Perl Foundation": {
