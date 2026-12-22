@@ -1,3 +1,5 @@
+import { parseContactMessage } from '../../src/lib/contact-message.js';
+
 const MAX_BODY_BYTES = 32 * 1024;
 const SEND_ERROR =
   'We could not confirm your submission. Please try again later.';
@@ -40,13 +42,10 @@ export async function onRequest({ request, env }) {
   }
 
   const {
-    CONTACT_EMAIL_ACCOUNT_ID: accountId,
-    CONTACT_EMAIL_API_TOKEN: apiToken,
-    CONTACT_EMAIL_FROM: from,
-    CONTACT_EMAIL_TO: to,
+    CONTACT_EMAIL: emailService,
     CONTACT_TURNSTILE_SECRET_KEY: turnstileSecret,
   } = env;
-  if (!accountId || !apiToken || !from || !to || !turnstileSecret) {
+  if (!emailService || !turnstileSecret) {
     return reply(503, 'The contact form is temporarily unavailable.');
   }
 
@@ -56,19 +55,10 @@ export async function onRequest({ request, env }) {
   } catch {
     return reply(400, 'Invalid submission.');
   }
-  const name = typeof fields?.name === 'string' ? fields.name.trim() : '';
-  const email = typeof fields?.email === 'string' ? fields.email.trim() : '';
-  const message =
-    typeof fields?.message === 'string' ? fields.message.trim() : '';
+  const message = parseContactMessage(fields);
   const token = fields?.['cf-turnstile-response'];
 
-  if (
-    name.length > 100 ||
-    email.length > 254 ||
-    !/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\]+$/.test(email) ||
-    message.length < 10 ||
-    message.length > 4000
-  ) {
+  if (!message) {
     return reply(
       400,
       'Please enter a valid email address and message (10–4000 characters).',
@@ -97,30 +87,16 @@ export async function onRequest({ request, env }) {
       return reply(403, 'Verification expired or failed. Please try again.');
     }
 
-    const response = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`,
+    const response = await emailService.fetch(
+      'https://contact-email.internal/send',
       {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from,
-          to,
-          reply_to: email,
-          subject: 'GSoC Organizations contact form',
-          text: `Name: ${name || '(not provided)'}\nEmail: ${email}\n\n${message}`,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(message),
         signal: AbortSignal.timeout(10_000),
       },
     );
-    if (!response.ok) return reply(502, SEND_ERROR);
-    const { success, result } = await response.json();
-    if (
-      !success ||
-      !(result?.delivered?.includes(to) || result?.queued?.includes(to))
-    ) {
+    if (!response.ok || !(await response.json()).success) {
       return reply(502, SEND_ERROR);
     }
     return reply(200, 'Thanks, your message was submitted.');

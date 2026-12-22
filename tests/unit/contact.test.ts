@@ -1,14 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { onRequest } from '../../functions/api/contact.js';
+import emailWorker from '../../workers/contact-email/index.js';
 
 const origin = 'https://gsocorganizations.xyz';
-const env = {
-  CONTACT_EMAIL_ACCOUNT_ID: 'test-account',
-  CONTACT_EMAIL_API_TOKEN: 'test-token',
-  CONTACT_EMAIL_FROM: 'contact@mail.example.com',
-  CONTACT_EMAIL_TO: 'maintainer@example.com',
-  CONTACT_TURNSTILE_SECRET_KEY: 'test-secret',
-};
+const recipient = 'maintainer@example.com';
 const fields = {
   name: 'Contributor',
   email: 'contributor@example.com',
@@ -32,35 +27,44 @@ function verifiedChallenge() {
   });
 }
 
+function contactEnvironment() {
+  const send = vi.fn().mockResolvedValue({ messageId: 'test-message' });
+  const workerEnv = { CONTACT_EMAIL_TO: recipient, EMAIL: { send } };
+  const serviceFetch = vi.fn((url, options) =>
+    emailWorker.fetch(new Request(url, options), workerEnv),
+  );
+  return {
+    env: {
+      CONTACT_EMAIL: { fetch: serviceFetch },
+      CONTACT_TURNSTILE_SECRET_KEY: 'test-secret',
+    },
+    send,
+    serviceFetch,
+  };
+}
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe('contact form endpoint', () => {
-  it.each(['delivered', 'queued'])('confirms a %s email', async (status) => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(verifiedChallenge())
-      .mockResolvedValueOnce(
-        Response.json({
-          success: true,
-          result: { [status]: [env.CONTACT_EMAIL_TO] },
-        }),
-      );
-    vi.stubGlobal('fetch', fetchMock);
+  it('confirms a verified message accepted by the private email Worker', async () => {
+    const { env, send, serviceFetch } = contactEnvironment();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(verifiedChallenge()));
 
     const response = await onRequest({ request: submission(), env });
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ success: true });
-    const [url, options] = fetchMock.mock.calls[1];
-    expect(url).toContain('/email/sending/send');
-    expect(JSON.parse(options.body)).toMatchObject({
-      from: env.CONTACT_EMAIL_FROM,
-      to: env.CONTACT_EMAIL_TO,
-      reply_to: fields.email,
+    expect(serviceFetch).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith({
+      from: 'contact@mail.gsocorganizations.xyz',
+      to: recipient,
+      replyTo: fields.email,
+      subject: 'GSoC Organizations contact form',
       text: expect.stringContaining(fields.message),
     });
   });
 
   it('rejects cross-origin, invalid and missing challenge submissions before contacting Cloudflare', async () => {
+    const { env, serviceFetch } = contactEnvironment();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     expect(
@@ -88,36 +92,29 @@ describe('contact form endpoint', () => {
       ).status,
     ).toBe(403);
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(serviceFetch).not.toHaveBeenCalled();
   });
 
-  it('never sends email when the challenge hostname or action is wrong', async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce(
-      Response.json({
-        success: true,
-        hostname: 'other.example',
-        action: 'contact',
-      }),
+  it('never sends email when the challenge hostname is wrong', async () => {
+    const { env, serviceFetch } = contactEnvironment();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        Response.json({
+          success: true,
+          hostname: 'other.example',
+          action: 'contact',
+        }),
+      ),
     );
-    vi.stubGlobal('fetch', fetchMock);
     expect((await onRequest({ request: submission(), env })).status).toBe(403);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(serviceFetch).not.toHaveBeenCalled();
   });
 
   it('reports a failed email instead of confirming success', async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(verifiedChallenge())
-      .mockResolvedValueOnce(
-        Response.json({
-          success: true,
-          result: {
-            delivered: [],
-            queued: [],
-            permanent_bounces: [env.CONTACT_EMAIL_TO],
-          },
-        }),
-      );
-    vi.stubGlobal('fetch', fetchMock);
+    const { env, send } = contactEnvironment();
+    send.mockRejectedValueOnce(new Error('Email rejected'));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(verifiedChallenge()));
     const response = await onRequest({ request: submission(), env });
     expect(response.status).toBe(502);
     expect(await response.json()).toMatchObject({ success: false });
@@ -130,5 +127,19 @@ describe('contact form endpoint', () => {
       503,
     );
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('private contact email Worker', () => {
+  it('uses only the configured recipient even if a request specifies another', async () => {
+    const { serviceFetch, send } = contactEnvironment();
+    const result = await serviceFetch('https://contact-email.internal/send', {
+      method: 'POST',
+      body: JSON.stringify({ ...fields, to: 'other@example.com' }),
+    });
+    expect(result.status).toBe(200);
+    expect(send).toHaveBeenCalledWith(
+      expect.objectContaining({ to: recipient }),
+    );
   });
 });
