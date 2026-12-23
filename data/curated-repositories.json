@@ -2389,6 +2389,19 @@
     "organizationProfile": "https://github.com/pharo-project",
     "source": "manual"
   },
+  "Portland State University": {
+    "repositories": [
+      {
+        "label": "PSU GSoC program wiki",
+        "url": "https://wiki.cs.pdx.edu/psu-gsoc",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-16"
+      }
+    ],
+    "organizationProfile": "https://wiki.cs.pdx.edu/psu-gsoc",
+    "source": "manual"
+  },
   "oVirt": {
     "repositories": [
       {
@@ -7167,7 +7180,7 @@
         "url": "https://gitlab.freedesktop.org/xrdesktop/xrdesktop",
         "host": "Self-hosted Git",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-16"
       }
     ],
     "organizationProfile": "https://gitlab.freedesktop.org/xrdesktop/xrdesktop",
