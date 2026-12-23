@@ -13,48 +13,68 @@ import { SITE_DESCRIPTION } from '../lib/site';
   <main class="prose-page">
     <DirectoryHeader />
     <div class="page-intro">
+      <span class="eyebrow">The project</span>
       <h1>About</h1>
+      <p>
+        Explore the history and work behind the GSoC Organizations directory.
+      </p>
     </div>
     <div class="about-sections">
-      <div class="detail-card about-card">
-        <p>{SITE_DESCRIPTION}</p>
-        <img
-          src="/brand/gsoc-organizations-logo.svg"
-          alt=""
-          width="144"
-          height="144"
-        />
+      <div class="about-card">
+        <div class="about-card-copy">
+          <span class="eyebrow"
+            >A starting point for your next contribution</span
+          >
+          <p>{SITE_DESCRIPTION}</p>
+        </div>
+        <div class="about-mark" aria-hidden="true">
+          <img
+            src="/brand/gsoc-organizations-logo.svg"
+            alt=""
+            width="144"
+            height="144"
+          />
+        </div>
       </div>
       <section
         id="data-sourcing"
-        class="detail-card prose-card"
+        class="detail-card prose-card sourcing-card"
         aria-labelledby="data-sourcing-heading"
       >
-        <h2 id="data-sourcing-heading">Data sourcing</h2>
-        <p>
-          The directory’s data is collected independently from <a
-            href="https://summerofcode.withgoogle.com/"
-            >Google’s official GSoC website</a
-          >. Each participation and project has a source URL, retrieval
-          timestamp, and response checksum in the published archive. Verified
-          repository links are curated separately and attached to matching
-          organization records.
-        </p>
-        <p>
-          Different historical organization names remain separate unless
-          primary-source evidence supports a reviewed identity merge. The source
-          count describes name groups, and Google’s public project lists may
-          differ from its headline totals. We publish the listed records.
-        </p>
-        <p>
-          <a
-            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
-            >Manual review checklist and count discrepancies</a
-          > · <a
-            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
-            >Importer methodology and source endpoints</a
-          >
-        </p>
+        <div class="sourcing-heading">
+          <span class="eyebrow">Trust and transparency</span>
+          <h2 id="data-sourcing-heading">Data sourcing</h2>
+        </div>
+        <div class="sourcing-content">
+          <div class="sourcing-copy">
+            <p>
+              The directory’s data is collected independently from <a
+                href="https://summerofcode.withgoogle.com/"
+                >Google’s official GSoC website</a
+              >. Each participation and project has a source URL, retrieval
+              timestamp, and response checksum in the published archive.
+              Verified repository links are curated separately and attached to
+              matching organization records.
+            </p>
+            <p>
+              Different historical organization names remain separate unless
+              primary-source evidence supports a reviewed identity merge. The
+              source count describes name groups, and Google’s public project
+              lists may differ from its headline totals. We publish the listed
+              records.
+            </p>
+          </div>
+          <nav class="sourcing-links" aria-label="Data sourcing resources">
+            <a
+              href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
+              >Manual review checklist and count discrepancies</a
+            >
+            <a
+              href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
+              >Importer methodology and source endpoints</a
+            >
+          </nav>
+        </div>
       </section>
     </div>
   </main>
@@ -63,41 +83,166 @@ import { SITE_DESCRIPTION } from '../lib/site';
 <style>
   .about-sections {
     display: grid;
-    gap: 18px;
+    gap: 20px;
   }
 
-  .about-sections p {
+  .page-intro {
+    padding-bottom: 20px;
+  }
+
+  .page-intro .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .page-intro p {
+    max-width: 560px;
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .about-card {
+    display: grid;
+    min-height: 220px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 6vw, 84px);
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 58px);
+    border: 1px solid rgba(227, 116, 0, 0.24);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(
+        ellipse at 92% 50%,
+        rgba(249, 171, 0, 0.18),
+        transparent 35%
+      ),
+      linear-gradient(120deg, #fff4d6 0%, #fffaf2 72%);
+    box-shadow: var(--shadow);
+  }
+
+  .about-card-copy {
+    max-width: 720px;
+  }
+
+  .about-card-copy .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .about-card p,
+  .sourcing-card p {
     color: var(--text-secondary);
     font-size: 1rem;
     line-height: 1.65;
   }
 
-  .about-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(20px, 5vw, 64px);
-    padding: clamp(24px, 5vw, 56px);
-  }
-
   .about-card p {
     max-width: 62ch;
     margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
-  .about-card img {
+  .about-mark {
+    display: grid;
+    width: clamp(112px, 15vw, 176px);
+    aspect-ratio: 1;
+    align-items: center;
+    justify-items: center;
+    border: 1px solid rgba(227, 116, 0, 0.2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .about-mark img {
     display: block;
-    width: clamp(88px, 11vw, 144px);
+    width: 72%;
     height: auto;
+  }
+
+  .sourcing-card {
+    padding: clamp(24px, 4vw, 38px);
+  }
+
+  .sourcing-heading {
+    margin-bottom: 22px;
+  }
+
+  .sourcing-heading .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .sourcing-heading h2 {
+    margin: 0;
+    font-size: clamp(21px, 2.5vw, 26px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .sourcing-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.36fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 64px);
+  }
+
+  .sourcing-copy p {
+    margin: 0;
+  }
+
+  .sourcing-copy p + p {
+    margin-top: 14px;
+  }
+
+  .sourcing-links {
+    display: grid;
+    gap: 10px;
+    padding-left: 20px;
+    border-left: 2px solid var(--blue-pale);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
   }
 
   @media (max-width: 600px) {
     .about-card {
       grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 24px;
     }
 
-    .about-card img {
+    .about-mark {
+      width: 96px;
       grid-row: 1;
+    }
+
+    .sourcing-content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .sourcing-links {
+      padding: 14px 0 0;
+      border-top: 2px solid var(--blue-pale);
+      border-left: 0;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .about-sections {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: stretch;
+    }
+
+    .about-card {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: space-between;
+      min-height: 100%;
+    }
+
+    .about-mark {
+      justify-self: end;
     }
   }
 </style>
