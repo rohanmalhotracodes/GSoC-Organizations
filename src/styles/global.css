@@ -2675,3 +2675,133 @@ a.category-label:hover {
     animation: none !important;
   }
 }
+
+
+/* About page redesign */
+.about-page {
+  padding-bottom: 64px;
+}
+
+.about-hero {
+  max-width: 760px;
+  padding: 52px 0 42px;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.about-hero h1 {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.about-hero > p,
+.about-section-heading > p {
+  max-width: 680px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.about-principles,
+.about-history {
+  margin-top: 32px;
+}
+
+.about-section-heading {
+  margin-bottom: 20px;
+}
+
+.about-section-heading h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.025em;
+}
+
+.about-section-heading > p {
+  margin: 8px 0 0;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.principle-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.principle-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 16px;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff3c4;
+  color: #9a6900;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.principle-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.principle-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.about-history {
+  padding-top: 24px;
+}
+
+.about-history .prose-grid {
+  align-items: stretch;
+}
+
+.methodology-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero {
+    padding: 34px 0 24px;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-principles,
+  .about-history {
+    margin-top: 24px;
+  }
+}
