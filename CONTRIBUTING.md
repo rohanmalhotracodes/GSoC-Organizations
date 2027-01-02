@@ -13,11 +13,15 @@ included in the next production build after the change merges. See the
 ## Start here
 
 1. Read this guide before opening a pull request.
-2. Choose an existing issue and check that nobody else is working on it.
-3. Comment `/claim` on the issue. The bot will assign it to you immediately if
-   it is available and you are below your assignment limit.
+2. Choose an open, unassigned issue without the `needs triage` label.
+3. Comment `/claim` and wait for the bot to confirm your assignment before
+   starting work.
 4. Keep each pull request focused on one issue.
 5. Link the issue in the pull-request description with `Closes #ISSUE_NUMBER`.
+
+The bot adds `needs triage` to every new issue opened by a contributor. A
+maintainer reviews the issue and removes the label when it is ready for work.
+Wait for that review before claiming the issue, even if you opened it yourself.
 
 The default limit is two open issue assignments. Maintainers can raise it for
 individual accounts. The bot shows your limit when you claim an issue. If you
@@ -66,9 +70,9 @@ can be completed as focused contributions.
 ### 1. Claim an issue
 
 Open the pinned initiative, expand one of its four batch trackers, and choose an
-unassigned organization. Comment `/claim` and wait for the bot's confirmation
-before starting work. If you can no longer work on an issue, comment `/unclaim`
-so someone else can contribute.
+open, unassigned issue without `needs triage`. Comment `/claim` and wait for the
+bot's confirmation before starting work. If you can no longer work on an issue,
+comment `/unclaim` so someone else can contribute.
 
 Keep the issue updated while you work. If research takes longer than expected,
 post a short progress comment before the seven-day reminder. Claims are released

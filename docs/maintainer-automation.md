@@ -6,6 +6,19 @@ and checked-in curation files, including `data/curated-repositories.json`.
 Deployments use the committed archive snapshot. Refreshing the source archive
 is a separate maintainer task.
 
+## Issue triage
+
+The **Issue triage** workflow labels new contributor issues `needs triage` and
+posts a comment explaining the review process. The repository owner and people
+with `write`, `maintain`, or `admin` access can review issues. Issues they open
+are ready to claim unless a maintainer adds the label.
+
+Review the request and remove `needs triage` when the issue is ready for work.
+Contributors can then comment `/claim` on the unassigned issue. The bot checks
+the issue history even if a claim arrives before the label appears. It restores
+the label if someone without maintainer access removes it and clears assignments
+made while review is pending.
+
 ## Pull-request auto-merge
 
 The `Prepare pull request for review` workflow checks CI, the CLA, and the
