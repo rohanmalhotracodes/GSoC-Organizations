@@ -1,0 +1,30 @@
+name: Issue triage
+
+on:
+  issues:
+    types: [opened, assigned, labeled, unlabeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: >-
+      github.event.action == 'opened' || github.event.action == 'assigned' ||
+      github.event.label.name == 'needs triage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted automation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Enforce maintainer review before assignment
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { run } = require('./.github/scripts/issue-triage.cjs');
+            await run({ github, context });

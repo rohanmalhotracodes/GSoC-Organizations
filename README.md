@@ -82,7 +82,8 @@ Want to improve GSoC Organizations? You can help verify a repository link, corre
 a directory entry, or improve the site itself. [Contributing guide](./CONTRIBUTING.md) ·
 [Open issues](https://github.com/rohanmalhotracodes/GSoC-Organizations/issues)
 
-1. Comment `/claim` on an available issue and wait for the assignment.
+1. Choose an open, unassigned issue without `needs triage`. Comment `/claim` and
+   wait for the bot to confirm your assignment before starting work.
 2. For a repository link, update `data/curated-repositories.json` and include
    evidence from an official source.
 3. Run the relevant checks, open a pull request, and include `Closes #ISSUE_NUMBER`

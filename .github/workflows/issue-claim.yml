@@ -20,109 +20,15 @@ jobs:
       (contains(github.event.comment.body, '/claim') || contains(github.event.comment.body, '/unclaim'))
     runs-on: ubuntu-latest
     steps:
+      - name: Check out trusted automation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
       - name: Process issue claim
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const issue = context.payload.issue;
-            const contributor = context.actor;
-            const command = context.payload.comment.body.trim().toLowerCase();
-            if (command !== '/claim' && command !== '/unclaim') return;
-            // Use the account ID so the exception follows @bhushan4work across renames.
-            const maxActiveClaims = context.payload.comment.user.id === 210417517 ? 5 : 2;
-
-            const reply = (body) => github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number: issue.number,
-              body,
-            });
-
-            const { data: currentIssue } = await github.rest.issues.get({
-              owner,
-              repo,
-              issue_number: issue.number,
-            });
-
-            if (command === '/unclaim') {
-              if (!currentIssue.assignees.some(({ login }) => login === contributor)) {
-                await reply(`@${contributor}, this issue is not assigned to you.`);
-                return;
-              }
-              await github.rest.issues.removeAssignees({
-                owner,
-                repo,
-                issue_number: issue.number,
-                assignees: [contributor],
-              });
-              if (currentIssue.assignees.length === 1) {
-                try {
-                  await github.rest.issues.removeLabel({
-                    owner,
-                    repo,
-                    issue_number: issue.number,
-                    name: 'in progress',
-                  });
-                } catch (error) {
-                  if (error.status !== 404) throw error;
-                }
-              }
-              await reply(`✅ @${contributor} released this issue for another contributor.`);
-              return;
-            }
-
-            if (currentIssue.state !== 'open') {
-              await reply(`@${contributor}, closed issues cannot be claimed.`);
-              return;
-            }
-            if (currentIssue.assignees.some(({ login }) => login === contributor)) {
-              await reply(`@${contributor}, this issue is already assigned to you.`);
-              return;
-            }
-            if (currentIssue.assignees.length > 0) {
-              await reply(`Sorry @${contributor}, this issue is already assigned.`);
-              return;
-            }
-
-            const assignedItems = await github.paginate(github.rest.issues.listForRepo, {
-              owner,
-              repo,
-              state: 'open',
-              assignee: contributor,
-              per_page: 100,
-            });
-            const activeClaims = assignedItems.filter(({ pull_request: pullRequest }) => !pullRequest);
-
-            if (activeClaims.length >= maxActiveClaims) {
-              const claimedIssues = activeClaims
-                .map(({ number }) => `#${number}`)
-                .join(', ');
-              await reply(`@${contributor}, you already have the maximum of ${maxActiveClaims} active issue assignments (${claimedIssues}). Finish or \`/unclaim\` one before claiming another.`);
-              return;
-            }
-
-            try {
-              const { data: assignedIssue } = await github.rest.issues.addAssignees({
-                owner,
-                repo,
-                issue_number: issue.number,
-                assignees: [contributor],
-              });
-              if (!assignedIssue.assignees.some(({ login }) => login === contributor)) {
-                await reply(`@${contributor}, GitHub could not assign this issue automatically. A maintainer will need to assign it manually.`);
-                return;
-              }
-              await github.rest.issues.addLabels({
-                owner,
-                repo,
-                issue_number: issue.number,
-                labels: ['in progress'],
-              });
-              const newClaimCount = activeClaims.length + 1;
-              await reply(`✅ Assigned to @${contributor}. You now have ${newClaimCount} of ${maxActiveClaims} allowed active issue assignments. Please keep the issue updated and use \`/unclaim\` if you can no longer work on it.`);
-            } catch (error) {
-              if (error.status !== 422) throw error;
-              await reply(`@${contributor}, GitHub could not assign this issue automatically. A maintainer will need to assign it manually.`);
-            }
+            const { run } = require('./.github/scripts/issue-claim.cjs');
+            await run({ github, context });
